@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tsuki — Bot de Discord · tsuki.lat</title>
-<meta name="description" content="Tsuki en tsuki.lat: bot de Discord con estética azul nocturno, moderación discreta, utilidades y comunidad.">
+<title>Tsuki — Dashboard y guía · tsuki.lat</title>
+<meta name="description" content="Panel web de Tsuki para configurar servidores de Discord con inicio de sesión OAuth2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Supabase JS v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
@@ -20,14 +23,15 @@
   --cobalt:#6b9bff;
   --ice:#cfe0ff;
   --meteor:#c57b66;
+  --ok:#6ee7b7;
   --ink:#070b1a;
   --font-display:'Fredoka',system-ui,sans-serif;
   --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
   --ease-out:cubic-bezier(.16,1,.3,1);
   --ease-spring:cubic-bezier(.22,1.38,.36,1);
-  --gutter:clamp(1.15rem,4vw,3.5rem);
-  --max:1260px;
+  --gutter:clamp(1.1rem,3.5vw,3rem);
+  --max:1280px;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0}
@@ -35,42 +39,35 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);
   color:var(--text);
-  font:400 1rem/1.7 var(--font-body);
+  font:400 1rem/1.65 var(--font-body);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 code{font-family:var(--font-mono);font-size:.84em}
 :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--cobalt);color:var(--ink)}
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
-/* Capa atmosférica inspirada en el banner */
 .sky-layer{
   position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
     radial-gradient(56rem 34rem at 75% 12%,color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 70%),
     radial-gradient(38rem 26rem at 18% 82%,rgba(91,66,145,.24),transparent 72%),
     linear-gradient(180deg,#080c1c 0%,#0b1129 55%,#090d1e 100%);
-  transform:translate3d(0,calc(var(--p,0) * -36px),0);
-}
-.progress{
-  position:fixed;inset:0 0 auto 0;height:3px;z-index:60;
-  background:linear-gradient(90deg,var(--cobalt),var(--ice),var(--meteor));
-  transform-origin:0 50%;transform:scaleX(var(--p,0));
-  pointer-events:none;
 }
 
+/* Header */
 header.top{
   position:sticky;top:0;z-index:40;
   backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  background:color-mix(in srgb,var(--bg) 80%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);
 }
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.35rem}
-.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.55rem;font-weight:600}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.5rem;font-weight:600}
 .brand-gem{
   width:.72rem;height:.72rem;transform:rotate(45deg);border-radius:2px;
   background:linear-gradient(135deg,var(--ice),var(--cobalt));
@@ -78,30 +75,17 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 }
 .brand small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
 
-.nav-desktop{display:flex;gap:1.65rem;font-size:.92rem}
-.nav-desktop a{color:var(--muted);position:relative;padding:.25rem 0;transition:color .25s}
-.nav-desktop a::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:99px;
-  background:linear-gradient(90deg,var(--cobalt),var(--ice));
-  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out);
-}
-.nav-desktop a:hover,.nav-desktop a[aria-current="true"]{color:var(--text)}
-.nav-desktop a:hover::after,.nav-desktop a[aria-current="true"]::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:.85rem}
+.nav-links{display:flex;gap:1.4rem;font-size:.9rem;margin-right:.6rem}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
 
-.menu-btn{
-  display:none;background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:.45rem .95rem;font-size:.86rem;cursor:pointer;
-}
-.drawer{display:none;padding:0 var(--gutter) 1.2rem;border-bottom:1px solid var(--line);background:var(--bg)}
-.drawer.open{display:grid;gap:.6rem}
-.drawer a{color:var(--muted);padding:.25rem 0}
-.drawer a:hover{color:var(--ice)}
-
+/* Botones */
 .btn{
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.88rem 1.5rem;border-radius:999px;font-weight:600;font-size:.94rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.72rem 1.25rem;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;
   border:1px solid var(--line);background:var(--surface);
-  transition:transform .45s var(--ease-spring),background .25s,border-color .25s,color .25s;
+  transition:transform .4s var(--ease-spring),background .2s,border-color .2s,filter .2s;
 }
 .btn:hover{transform:translateY(-2px);border-color:var(--cobalt)}
 .btn:active{transform:scale(.96);transition-duration:.08s}
@@ -110,559 +94,584 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
   color:var(--ink);border-color:transparent;
 }
 .btn.cobalt:hover{filter:brightness(1.06)}
-.ghost-link{font-weight:600;font-size:.93rem;color:var(--ice);padding:.35rem .1rem}
-.ghost-link:hover{color:var(--meteor)}
-
-/* Hero */
-.hero{padding:clamp(2.75rem,6.5vw,5.25rem) 0 clamp(3.5rem,7vw,5.5rem)}
-.hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
-  gap:clamp(2rem,4vw,3.5rem);align-items:center;
+.btn.discord{
+  background:#5865F2;color:#fff;border-color:transparent;
 }
+.btn.discord:hover{background:#6a76ff}
+.btn.sm{padding:.5rem .95rem;font-size:.84rem}
+
+.user-pill{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .8rem .28rem .32rem;font-size:.85rem;
+}
+.user-pill img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--surface-2)}
+
+/* Vistas */
+[hidden]{display:none !important}
+
+/* Landing */
+.hero{padding:clamp(3rem,6.5vw,5.25rem) 0 clamp(3rem,6vw,4.75rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);gap:clamp(2rem,4vw,3.5rem);align-items:center}
 .pill{
-  display:inline-flex;align-items:center;gap:.5rem;
-  padding:.36rem .88rem;border-radius:999px;
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.34rem .86rem;border-radius:999px;
   background:color-mix(in srgb,var(--cobalt) 16%,var(--surface));
   border:1px solid color-mix(in srgb,var(--cobalt) 42%,transparent);
-  color:var(--ice);font-family:var(--font-mono);font-size:.76rem;margin-bottom:1.15rem;
+  color:var(--ice);font-family:var(--font-mono);font-size:.75rem;margin-bottom:1.1rem;
 }
-.hero h1{
-  font-family:var(--font-display);font-weight:600;line-height:1.03;letter-spacing:-.02em;
-  font-size:clamp(2.8rem,6.5vw,5.5rem);
-}
+.hero h1{font-family:var(--font-display);font-weight:600;line-height:1.03;font-size:clamp(2.7rem,6vw,5.2rem)}
 .grad-title{
-  background:linear-gradient(95deg,#ffffff 0%,var(--ice) 48%,var(--cobalt) 100%);
+  background:linear-gradient(95deg,#fff 0%,var(--ice) 48%,var(--cobalt) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.lead{max-width:34rem;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.08rem}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.lead{max-width:34rem;margin:1.35rem 0 1.85rem;color:var(--muted);font-size:1.06rem}
+.actions{display:flex;flex-wrap:wrap;gap:.85rem 1.2rem;align-items:center}
 
-/* Marco de avatar inspirada en la foto de perfil glitch-cobalto */
 .avatar-frame{
-  position:relative;border-radius:26px;padding:1.15rem;
+  border-radius:26px;padding:1.1rem;
   background:linear-gradient(160deg,color-mix(in srgb,var(--surface-2) 90%,transparent),var(--surface));
   border:1px solid color-mix(in srgb,var(--cobalt) 35%,var(--line));
-  transform:translate3d(0,calc(var(--p,0) * -22px),0);
 }
-.avatar-stage{
-  position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,#284399,#0a1026 78%);
+.avatar-stage{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#284399,#0a1026 78%)}
+.avatar-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-fallback{display:none;place-items:center;height:100%;font-family:var(--font-display);font-size:4.5rem;color:var(--ice)}
+
+/* Dashboard layout */
+.dash{padding:clamp(1.75rem,4vw,2.75rem) 0 4rem}
+.dash-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;
+  padding-bottom:1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.75rem;
 }
-.avatar-stage img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .6s var(--ease-out),filter .4s;
+.dash-head h1{font-family:var(--font-display);font-size:clamp(1.85rem,3.4vw,2.6rem)}
+.dash-head p{color:var(--muted);font-size:.94rem}
+.status-chip{
+  font-family:var(--font-mono);font-size:.75rem;padding:.28rem .75rem;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);
+  background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);
 }
-.avatar-frame:hover .avatar-stage img{transform:scale(1.03)}
-.glitch-bars{
-  position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(
-    to bottom,
-    transparent 0 11px,
-    rgba(107,155,255,.08) 11px 12px
-  );
-}
-.avatar-meta{
-  margin-top:.85rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;
-  font-family:var(--font-mono);font-size:.76rem;color:var(--muted);
-}
-.pulse-btn{
-  background:var(--bg);border:1px solid var(--line);border-radius:999px;
-  padding:.32rem .78rem;font-size:.74rem;color:var(--ice);cursor:pointer;
-  transition:transform .35s var(--ease-spring),border-color .25s;
-}
-.pulse-btn:hover{transform:scale(1.04);border-color:var(--cobalt)}
-.avatar-stage.is-glitch img{
-  filter:hue-rotate(18deg) contrast(1.18) saturate(1.25);
-  animation:microShift .32s steps(2,end) 2;
+.status-chip.demo{
+  border-color:color-mix(in srgb,var(--meteor) 55%,transparent);
+  background:color-mix(in srgb,var(--meteor) 16%,transparent);color:#f3c4b5;
 }
 
-.strip{
-  margin-top:clamp(2.75rem,5vw,4rem);padding-top:1.25rem;
-  border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
-}
-.strip dt{font-family:var(--font-mono);font-size:.74rem;color:var(--cobalt)}
-.strip dd{margin-top:.2rem;font-size:.95rem}
+.dash-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.5rem;align-items:start}
 
-.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0ms)}
-.js .reveal.is-in{opacity:1;transform:none}
+/* Sidebar servidores */
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.25rem;
+}
+.panel h2{font-family:var(--font-display);font-size:1.15rem;margin-bottom:.85rem}
+.guild-list{display:grid;gap:.55rem}
+.guild-btn{
+  width:100%;display:flex;align-items:center;gap:.75rem;text-align:left;
+  padding:.65rem .75rem;border-radius:14px;cursor:pointer;
+  background:var(--bg);border:1px solid transparent;
+  transition:border-color .2s,background .2s,transform .3s var(--ease-spring);
+}
+.guild-btn:hover{border-color:var(--line);transform:translateX(2px)}
+.guild-btn[aria-current="true"]{
+  background:var(--surface-2);border-color:var(--cobalt);
+}
+.guild-icon{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--cobalt),#354d9c);color:#fff;font-weight:700;font-size:.9rem;
+}
+.guild-info strong{display:block;font-size:.92rem;line-height:1.2}
+.guild-info small{color:var(--muted);font-size:.76rem}
 
-section{padding:clamp(4rem,7.5vw,6.25rem) 0}
-.sec-head{margin-bottom:2.25rem}
-.kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--meteor);display:block;margin-bottom:.35rem}
-.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.06}
+/* Formulario config */
+.config-stack{display:grid;gap:1.25rem}
+.section-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.35rem}
+.section-card h3{font-family:var(--font-display);font-size:1.25rem;margin-bottom:.25rem}
+.section-card .sub{color:var(--muted);font-size:.88rem;margin-bottom:1.15rem}
 
-.spot{
-  position:relative;border-radius:20px;background:var(--surface);border:1px solid var(--line);
-  padding:1.5rem;overflow:hidden;
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.field{display:grid;gap:.38rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:600;color:var(--ice)}
+.field input,.field select,.field textarea{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:.68rem .85rem;font-size:.93rem;width:100%;
+  transition:border-color .2s;
 }
-.spot::before{
-  content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(270px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 70%);
-  opacity:0;transition:opacity .35s;
-}
-.spot:hover::before{opacity:1}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cobalt);outline:none}
+.field textarea{min-height:86px;resize:vertical}
 
-.manifest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.manifest-grid h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:.45rem;color:var(--ice)}
-.manifest-grid p{color:var(--muted);font-size:.95rem}
-.tag-pill{
-  display:inline-block;font-family:var(--font-mono);font-size:.72rem;
-  padding:.2rem .58rem;border-radius:999px;margin-bottom:.85rem;
-  background:color-mix(in srgb,var(--cobalt) 16%,transparent);color:var(--ice);
+.toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.toggle-row{
+  display:flex;justify-content:space-between;align-items:center;gap:.8rem;
+  padding:.85rem 1rem;border-radius:14px;background:var(--bg);border:1px solid var(--line);
 }
+.toggle-row strong{display:block;font-size:.92rem}
+.toggle-row small{color:var(--muted);font-size:.78rem}
 
-.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
-.chip{
-  background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  padding:.5rem 1.05rem;font-size:.88rem;color:var(--muted);cursor:pointer;
-  transition:transform .4s var(--ease-spring),background .25s,color .25s,border-color .25s;
+.switch{
+  position:relative;width:44px;height:26px;flex:none;appearance:none;
+  background:#222c52;border-radius:999px;cursor:pointer;border:1px solid var(--line);
+  transition:background .25s,border-color .25s;
 }
-.chip:hover{color:var(--text);border-color:var(--cobalt)}
-.chip:active{transform:scale(.94)}
-.chip[aria-pressed="true"]{
-  background:linear-gradient(135deg,var(--cobalt),var(--ice));
-  color:var(--ink);border-color:transparent;font-weight:700;
+.switch::before{
+  content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:#d7e0ff;transition:transform .3s var(--ease-spring),background .25s;
 }
+.switch:checked{background:var(--cobalt);border-color:var(--cobalt)}
+.switch:checked::before{transform:translateX(18px);background:var(--ink)}
 
-.cmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
-.cmd-card[hidden]{display:none}
-.cmd-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem}
-.cmd-top h3{font-family:var(--font-display);font-size:1.35rem}
-.badge-cat{
-  font-family:var(--font-mono);font-size:.72rem;padding:.2rem .6rem;border-radius:999px;
-  background:color-mix(in srgb,var(--meteor) 20%,transparent);color:#f3c4b5;
+.preview-box{
+  margin-top:.85rem;padding:.95rem 1rem;border-radius:14px;background:var(--bg);
+  border-left:3px solid var(--cobalt);font-size:.92rem;color:var(--text);
 }
-.cmd-card p{color:var(--muted);font-size:.94rem;margin-bottom:.95rem}
-.syn-list{display:flex;flex-wrap:wrap;gap:.45rem}
-.copy-cmd{
-  background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:.42rem .72rem;font-family:var(--font-mono);font-size:.79rem;color:var(--ice);
-  cursor:pointer;transition:transform .35s var(--ease-spring),border-color .2s,color .2s;
-}
-.copy-cmd:hover{border-color:var(--cobalt);transform:translateY(-1px)}
-.copy-cmd.copied{border-color:#7ce0b3;color:#9ef2cc}
+.preview-box small{display:block;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin-bottom:.3rem}
 
-.flow-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.5rem 2.5rem;align-items:start}
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.chat-head{
-  padding:.85rem 1.2rem;border-bottom:1px solid var(--line);
-  font-family:var(--font-mono);font-size:.8rem;color:var(--muted);
-  display:flex;justify-content:space-between;
+.save-bar{
+  position:sticky;bottom:1rem;z-index:20;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;
+  padding:.9rem 1.2rem;border-radius:16px;
+  background:color-mix(in srgb,var(--surface-2) 94%,transparent);
+  backdrop-filter:blur(12px);
+  border:1px solid color-mix(in srgb,var(--cobalt) 45%,var(--line));
 }
-.msg{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.9rem;padding:1.15rem 1.2rem}
-.msg + .msg{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
-.ava{
-  width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
-  font-weight:700;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;
-}
-.ava.tsuki{background:linear-gradient(135deg,var(--cobalt),var(--ice));color:var(--ink);border:0;font-family:var(--font-display);font-size:1.25rem}
-.who{font-weight:600;font-size:.94rem}
-.who time{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
-.bot-tag{
-  font-family:var(--font-mono);font-size:.64rem;background:var(--ice);color:var(--ink);
-  padding:.08rem .38rem;border-radius:5px;margin-left:.35rem;font-weight:600;
-}
-.cmd-line{font-family:var(--font-mono);font-size:.88rem;color:var(--cobalt);margin-top:.25rem}
-.card-reply{
-  margin-top:.6rem;padding:.8rem 1rem;border-radius:12px;
-  background:var(--bg);border-left:3px solid var(--cobalt);font-size:.93rem;
-}
+.save-bar span{font-size:.88rem;color:var(--ice)}
 
-.steps{list-style:none;counter-reset:st;display:grid;gap:1.2rem}
-.steps li{
-  counter-increment:st;padding:1.1rem 1.25rem 1.1rem 3.4rem;position:relative;
-  border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--muted);
+.toast{
+  position:fixed;right:1.25rem;bottom:1.25rem;z-index:80;
+  padding:.75rem 1.1rem;border-radius:12px;font-size:.88rem;font-weight:500;
+  background:var(--surface-2);border:1px solid var(--ok);color:var(--ok);
+  transform:translateY(16px);opacity:0;pointer-events:none;
+  transition:transform .35s var(--ease-out),opacity .35s;
 }
-.steps li::before{
-  content:counter(st);position:absolute;left:1.05rem;top:1.1rem;
-  width:1.65rem;height:1.65rem;border-radius:50%;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--cobalt) 20%,transparent);color:var(--ice);
-  font-family:var(--font-mono);font-size:.8rem;font-weight:600;
-}
-.steps strong{display:block;color:var(--text);margin-bottom:.15rem}
+.toast.show{transform:none;opacity:1}
 
-.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
-.dual h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:1.15rem}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-trigger{
-  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  background:none;border:0;padding:1.05rem 0;text-align:left;font-weight:600;cursor:pointer;
-}
-.faq-trigger span{color:var(--cobalt);font-family:var(--font-mono);transition:transform .4s var(--ease-spring)}
-.faq-trigger[aria-expanded="true"] span{transform:rotate(45deg)}
-.faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease-out)}
-.faq-panel>div{overflow:hidden}
-.faq-panel p{padding-bottom:1.05rem;color:var(--muted);font-size:.94rem}
-.faq-trigger[aria-expanded="true"] + .faq-panel{grid-template-rows:1fr}
-
-.log-card{display:grid;gap:1rem}
-.rel{padding:1.1rem 1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
-.rel-head{display:flex;gap:.65rem;align-items:baseline;font-family:var(--font-mono);font-size:.82rem}
-.rel-head strong{color:var(--ice)}
-.rel-head time{color:var(--muted)}
-.rel ul{margin-top:.5rem;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
-
-footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
-.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:end}
-.foot-brand{font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:600}
-.foot-links{display:flex;flex-wrap:wrap;gap:1.35rem;font-size:.93rem}
-.foot-links a{color:var(--muted)}
-.foot-links a:hover{color:var(--ice)}
-.foot-base{
-  margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;
-  font-size:.82rem;color:var(--muted);
-}
-
-@keyframes microShift{
-  0%{transform:translateX(0)}
-  50%{transform:translateX(-4px)}
-  100%{transform:translateX(4px)}
-}
+footer{border-top:1px solid var(--line);padding:2.2rem 0;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
 
 @media (max-width:920px){
-  .hero-grid,.manifest-grid,.cmd-grid,.flow-grid,.dual{grid-template-columns:1fr}
-  .strip{grid-template-columns:1fr}
-  .nav-desktop{display:none}
-  .menu-btn{display:inline-flex;align-items:center;gap:.4rem}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .sky-layer,.progress,.avatar-frame{transform:none}
-  .js .reveal{opacity:1;transform:none;transition:none}
+  .hero-grid,.dash-grid,.form-grid,.toggles{grid-template-columns:1fr}
+  .nav-links{display:none}
 }
 </style>
 </head>
 <body>
 <div class="sky-layer" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><span class="brand-gem" aria-hidden="true"></span>Tsuki <small>tsuki.lat</small></a>
-    <nav class="nav-desktop" aria-label="Navegación">
-      <a href="#manifiesto">Identidad</a>
-      <a href="#catalogo">Comandos</a>
-      <a href="#flujo">En canal</a>
-      <a href="#notas">FAQ y notas</a>
-    </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menú</button>
-  </div>
-  <div class="drawer" id="drawer">
-    <a href="#manifiesto">Identidad</a>
-    <a href="#catalogo">Comandos</a>
-    <a href="#flujo">En canal</a>
-    <a href="#notas">FAQ y notas</a>
+    <div class="nav-actions">
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="#top" id="link-home">Inicio</a>
+        <a href="#dashboard" id="link-dash">Dashboard</a>
+      </nav>
+      <div id="auth-area">
+        <button class="btn discord sm" type="button" id="btn-login-nav">Iniciar con Discord</button>
+      </div>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<!-- VISTA 1: LANDING -->
+<main id="view-landing">
   <section class="hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="pill reveal">✦ Cobalto nocturno · Sin dashboard</p>
-          <h1 class="reveal" style="--d:70ms">Cielo azul para <span class="grad-title">Tsuki</span>.</h1>
-          <p class="lead reveal" style="--d:140ms">
-            Guía informativa del bot en <strong>tsuki.lat</strong> y su comunidad <strong>Tsuki Bot Social &amp; Chill</strong>:
-            moderación discreta, recordatorios, perfiles y juegos desde el chat.
+          <p class="pill">✦ tsuki.lat · Panel OAuth2 con Discord</p>
+          <h1>Configura <span class="grad-title">Tsuki</span> en tus servidores.</h1>
+          <p class="lead">
+            Inicia sesión con tu cuenta de Discord para administrar <strong>Tsuki Bot Social &amp; Chill</strong>
+            y cualquier servidor donde tengas permisos de administrador: módulos, bienvenidas, canal de logs y prefijo.
           </p>
-          <div class="actions reveal" style="--d:210ms">
-            <a class="btn cobalt" href="#catalogo" data-invite>Invitar a Tsuki</a>
-            <a class="ghost-link" href="#catalogo">Ver comandos →</a>
-            <a class="ghost-link" href="#notas" data-community>Comunidad</a>
+          <div class="actions">
+            <button class="btn discord" type="button" id="btn-login-hero">Iniciar sesión con Discord</button>
+            <button class="btn" type="button" id="btn-demo">Probar modo demo</button>
           </div>
         </div>
 
-        <aside class="avatar-frame reveal" style="--d:160ms" aria-label="Avatar de Tsuki">
-          <div class="avatar-stage" id="avatar-stage">
-            <!-- Coloca aquí la ruta real de tu foto de perfil (ej. ./tsuki-avatar.png) -->
-            <img src="./tsuki-avatar.png" alt="Foto de perfil de Tsuki con estética azul y destellos" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-            <div style="display:none;place-items:center;height:100%;font-family:var(--font-display);font-size:4.5rem;color:var(--ice)">月</div>
-            <div class="glitch-bars" aria-hidden="true"></div>
-          </div>
-          <div class="avatar-meta">
-            <span>Avatar · modo glitch</span>
-            <button class="pulse-btn" type="button" id="pulse-btn">Pulso estelar</button>
+        <aside class="avatar-frame" aria-label="Avatar de Tsuki">
+          <div class="avatar-stage">
+            <img src="./tsuki-avatar.png" alt="Avatar azul nocturno de Tsuki" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <div class="avatar-fallback">月</div>
           </div>
         </aside>
-      </div>
-
-      <dl class="strip">
-        <div><dt>Dominio</dt><dd>tsuki.lat</dd></div>
-        <div><dt>Comunidad</dt><dd>Tsuki Bot Social &amp; Chill</dd></div>
-        <div><dt>Formato</dt><dd>Informativo · 0% panel</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="manifiesto">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">01 / Identidad</span>
-        <h2>Misma noche, sin ruido extra</h2>
-      </div>
-      <div class="manifest-grid">
-        <article class="spot reveal">
-          <span class="tag-pill">Social &amp; Chill</span>
-          <h3>Comunidad viva</h3>
-          <p>Perfiles, cumpleaños y dinámicas ligeras pensadas para charlar en español.</p>
-        </article>
-        <article class="spot reveal" style="--d:70ms">
-          <span class="tag-pill">Moderación</span>
-          <h3>Control limpio</h3>
-          <p>Aislamientos temporales, avisos y registros discretos cuando hace falta.</p>
-        </article>
-        <article class="spot reveal" style="--d:140ms">
-          <span class="tag-pill">Utilidades</span>
-          <h3>Comandos directos</h3>
-          <p>Recordatorios, zonas horarias y encuestas rápidas sin salir de Discord.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="catalogo">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">02 / Catálogo</span>
-        <h2>Comandos listos para copiar</h2>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filtrar comandos">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">Todo</button>
-        <button class="chip" type="button" data-filter="soc" aria-pressed="false">Social</button>
-        <button class="chip" type="button" data-filter="mod" aria-pressed="false">Moderación</button>
-        <button class="chip" type="button" data-filter="util" aria-pressed="false">Utilidades</button>
-        <button class="chip" type="button" data-filter="fun" aria-pressed="false">Juegos</button>
-      </div>
-
-      <div class="cmd-grid">
-        <article class="spot cmd-card" data-cat="soc">
-          <div class="cmd-top"><h3>Perfiles</h3><span class="badge-cat">Social</span></div>
-          <p>Ficha de miembro con pronombres, juegos y fecha de llegada.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/perfil">/perfil</button>
-            <button class="copy-cmd" type="button" data-copy="/perfil editar">/perfil editar</button>
-          </div>
-        </article>
-        <article class="spot cmd-card" data-cat="soc">
-          <div class="cmd-top"><h3>Cumpleaños</h3><span class="badge-cat">Social</span></div>
-          <p>Avisa en el canal elegido el día exacto y consulta próximos.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/cumple 10/06">/cumple 10/06</button>
-          </div>
-        </article>
-        <article class="spot cmd-card" data-cat="mod">
-          <div class="cmd-top"><h3>Silenciar</h3><span class="badge-cat">Moderación</span></div>
-          <p>Pausa temporal con duración y registro para el equipo.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/silenciar @usuario 30m">/silenciar @usuario 30m</button>
-          </div>
-        </article>
-        <article class="spot cmd-card" data-cat="mod">
-          <div class="cmd-top"><h3>Advertencias</h3><span class="badge-cat">Moderación</span></div>
-          <p>Historial por persona para revisar contexto antes de sancionar.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/advertir @usuario motivo">/advertir @usuario motivo</button>
-          </div>
-        </article>
-        <article class="spot cmd-card" data-cat="util">
-          <div class="cmd-top"><h3>Recordatorios</h3><span class="badge-cat">Utilidades</span></div>
-          <p>Avisos por canal o DM para partidas, clases o directos.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/recordar 1h clip del torneo">/recordar 1h clip del torneo</button>
-          </div>
-        </article>
-        <article class="spot cmd-card" data-cat="fun">
-          <div class="cmd-top"><h3>Ruleta &amp; Trivia</h3><span class="badge-cat">Juegos</span></div>
-          <p>Desempates rápidos y rondas cortas para levantar el ánimo.</p>
-          <div class="syn-list">
-            <button class="copy-cmd" type="button" data-copy="/ruleta anime, ranked, chill">/ruleta anime, ranked, chill</button>
-            <button class="copy-cmd" type="button" data-copy="/trivia anime">/trivia anime</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="flujo">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">03 / En canal</span>
-        <h2>Así se ve en conversación</h2>
-      </div>
-      <div class="flow-grid">
-        <div class="chat reveal">
-          <div class="chat-head"><span># noche-tsuki</span><span>ejemplo</span></div>
-          <div class="msg">
-            <div class="ava">K</div>
-            <div>
-              <div class="who">Ken <time>23:15</time></div>
-              <div class="cmd-line">/recordar 20m revisar el directo</div>
-            </div>
-          </div>
-          <div class="msg">
-            <div class="ava tsuki">月</div>
-            <div>
-              <div class="who">Tsuki <span class="bot-tag">APP</span> <time>23:15</time></div>
-              <div class="card-reply">Listo, Ken. Te llamo a las <strong>23:35</strong> por <em>revisar el directo</em>.</div>
-            </div>
-          </div>
-        </div>
-        <ol class="steps">
-          <li class="reveal"><strong>Pides con slash</strong>Sin menús eternos ni redirecciones.</li>
-          <li class="reveal" style="--d:70ms"><strong>Respuesta corta</strong>Solo el dato útil para seguir el hilo.</li>
-          <li class="reveal" style="--d:140ms"><strong>Control por rol</strong>Cada servidor decide dónde vive cada módulo.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="notas">
-    <div class="wrap dual">
-      <div>
-        <h2>Preguntas frecuentes</h2>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Tiene dashboard web? <span>+</span></button>
-          <div class="faq-panel"><div><p>No. La configuración se mantiene directa en Discord.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Qué guarda en base de datos? <span>+</span></button>
-          <div class="faq-panel"><div><p>Solo perfiles, cumpleaños, recordatorios pendientes e historial de moderación.</p></div></div>
-        </div>
-      </div>
-      <div>
-        <h2>Notas de versión</h2>
-        <div class="log-card">
-          <article class="rel reveal">
-            <div class="rel-head"><strong>v1.4</strong><time>Nov 2026</time></div>
-            <ul><li>Recordatorios con intervalos cortos y canal propio para cumpleaños.</li></ul>
-          </article>
-          <article class="rel reveal" style="--d:70ms">
-            <div class="rel-head"><strong>v1.3</strong><time>Sep 2026</time></div>
-            <ul><li>Historial de advertencias y categorías de trivia.</li></ul>
-          </article>
-        </div>
       </div>
     </div>
   </section>
 </main>
 
+<!-- VISTA 2: DASHBOARD -->
+<main id="view-dashboard" class="dash" hidden>
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <h1 id="dash-guild-name">Selecciona un servidor</h1>
+        <p id="dash-guild-sub">Solo aparecen servidores donde tienes permiso de Administrar servidor.</p>
+      </div>
+      <span class="status-chip" id="mode-badge">Conectado con Discord</span>
+    </div>
+
+    <div class="dash-grid">
+      <aside class="panel">
+        <h2>Tus servidores</h2>
+        <div class="guild-list" id="guild-list"></div>
+      </aside>
+
+      <form class="config-stack" id="config-form">
+        <section class="section-card">
+          <h3>Ajustes generales</h3>
+          <p class="sub">Identidad básica del bot dentro del servidor seleccionado.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfg-prefix">Prefijo de respaldo</label>
+              <input id="cfg-prefix" type="text" maxlength="4" value="t!">
+            </div>
+            <div class="field">
+              <label for="cfg-lang">Idioma</label>
+              <select id="cfg-lang">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfg-log-channel">ID Canal de logs</label>
+              <input id="cfg-log-channel" type="text" placeholder="Ej: 123456789012345678">
+            </div>
+            <div class="field">
+              <label for="cfg-welcome-channel">ID Canal de bienvenidas</label>
+              <input id="cfg-welcome-channel" type="text" placeholder="Ej: 987654321098765432">
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h3>Módulos activos</h3>
+          <p class="sub">Enciende o apaga cada área de Tsuki para este servidor.</p>
+          <div class="toggles">
+            <label class="toggle-row">
+              <span><strong>Moderación</strong><small>Silenciar, advertencias y logs</small></span>
+              <input class="switch" type="checkbox" id="mod-moderation">
+            </label>
+            <label class="toggle-row">
+              <span><strong>Bienvenidas</strong><small>Mensaje al entrar un miembro</small></span>
+              <input class="switch" type="checkbox" id="mod-welcome">
+            </label>
+            <label class="toggle-row">
+              <span><strong>Recordatorios</strong><small>Avisos por canal o DM</small></span>
+              <input class="switch" type="checkbox" id="mod-reminders">
+            </label>
+            <label class="toggle-row">
+              <span><strong>Juegos &amp; Social</strong><small>Perfiles, cumpleaños y trivia</small></span>
+              <input class="switch" type="checkbox" id="mod-fun">
+            </label>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h3>Mensaje de bienvenida</h3>
+          <p class="sub">Variables disponibles: <code>{user}</code> y <code>{server}</code>.</p>
+          <div class="field full">
+            <label for="cfg-welcome-msg">Plantilla</label>
+            <textarea id="cfg-welcome-msg"></textarea>
+          </div>
+          <div class="preview-box">
+            <small>Vista previa en canal</small>
+            <div id="welcome-preview"></div>
+          </div>
+        </section>
+
+        <div class="save-bar">
+          <span id="save-hint">Cambios sincronizados</span>
+          <button class="btn cobalt" type="submit">Guardar configuración</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <p class="foot-brand">tsuki.lat</p>
-      <div class="foot-links">
-        <a href="#manifiesto">Identidad</a>
-        <a href="#catalogo">Comandos</a>
-        <a href="https://tsuki.lat" rel="noopener">tsuki.lat</a>
-        <a href="#" data-invite>Invitar</a>
-        <a href="#" data-community>Comunidad</a>
-      </div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Tsuki · Tsuki Bot Social &amp; Chill</span>
-      <span>No afiliado a Discord Inc.</span>
-    </div>
+    <span>© 2026 Tsuki · tsuki.lat</span>
+    <span>No afiliado a Discord Inc.</span>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite">Configuración guardada</div>
+
 <script>
 (() => {
-  const CONFIG = { inviteUrl: '#catalogo', communityUrl: '#notas' };
-  document.querySelectorAll('[data-invite]').forEach(a => { if (CONFIG.inviteUrl.startsWith('http')) a.href = CONFIG.inviteUrl; });
-  document.querySelectorAll('[data-community]').forEach(a => { if (CONFIG.communityUrl.startsWith('http')) a.href = CONFIG.communityUrl; });
+  /* =========================================================
+     1. PEGA AQUÍ TUS CREDENCIALES REALES DE SUPABASE
+     En Supabase > Authentication > Providers > Discord:
+     Activa Discord con el Client ID y Secret de tu bot
+     y añade https://tsuki.lat en Redirect URLs.
+     ========================================================= */
+  const SUPABASE_URL = 'TU_SUPABASE_URL';
+  const SUPABASE_ANON_KEY = 'TU_SUPABASE_ANON_KEY';
+  const IS_CONFIGURED = SUPABASE_URL.startsWith('http') && !SUPABASE_ANON_KEY.startsWith('TU_');
 
-  const btnMenu = document.querySelector('.menu-btn');
-  const drawer = document.getElementById('drawer');
-  if (btnMenu && drawer) {
-    btnMenu.addEventListener('click', () => {
-      const open = btnMenu.getAttribute('aria-expanded') === 'true';
-      btnMenu.setAttribute('aria-expanded', String(!open));
-      drawer.classList.toggle('open', !open);
-    });
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      btnMenu.setAttribute('aria-expanded', 'false');
-      drawer.classList.remove('open');
-    }));
-  }
+  const supabaseClient = IS_CONFIGURED
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
-  document.querySelectorAll('.spot').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  const pulseBtn = document.getElementById('pulse-btn');
-  const stage = document.getElementById('avatar-stage');
-  if (pulseBtn && stage) {
-    pulseBtn.addEventListener('click', () => {
-      stage.classList.remove('is-glitch');
-      void stage.offsetWidth;
-      stage.classList.add('is-glitch');
-    });
-  }
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reveals = [...document.querySelectorAll('.reveal')];
-  if (reduced || !('IntersectionObserver' in window)) {
-    reveals.forEach(el => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => io.observe(el));
-  }
-
-  const chips = [...document.querySelectorAll('.chip')];
-  const cards = [...document.querySelectorAll('.cmd-card')];
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
-  }));
-
-  document.querySelectorAll('.copy-cmd').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copy || btn.textContent.trim();
-      try { await navigator.clipboard.writeText(text); } catch {}
-      const prev = btn.textContent;
-      btn.textContent = 'Copiado ✓';
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1050);
-    });
-  });
-
-  document.querySelectorAll('.faq-trigger').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-    });
-  });
-
-  const navLinks = [...document.querySelectorAll('.nav-desktop a')];
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  let raf = 0;
-  const onScroll = () => {
-    raf = 0;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const p = Math.min(1, Math.max(0, scrollY / max));
-    document.documentElement.style.setProperty('--p', p.toFixed(4));
-    const marker = scrollY + innerHeight * 0.35;
-    let active = '';
-    for (const s of sections) if (s.offsetTop <= marker) active = s.id;
-    navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${active}`)));
+  const DEFAULT_CFG = {
+    prefix: 't!',
+    lang: 'es',
+    log_channel_id: '',
+    welcome_channel_id: '',
+    welcome_message: 'Bienvenido/a {user} a {server}. Pásala bien ✨',
+    mod_moderation: true,
+    mod_welcome: true,
+    mod_reminders: true,
+    mod_fun: true
   };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
-  onScroll();
+
+  const DEMO_GUILDS = [
+    { id: '1001', name: 'Tsuki Bot Social & Chill', members: 'Servidor principal', initials: 'TS' },
+    { id: '1002', name: 'Comunidad Gaming', members: 'Admin', initials: 'CG' },
+    { id: '1003', name: 'Pruebas Bot', members: 'Propietario', initials: 'PB' }
+  ];
+
+  let currentUser = null;
+  let guilds = [];
+  let activeGuildId = null;
+  let isDemo = false;
+
+  const $ = id => document.getElementById(id);
+  const viewLanding = $('view-landing');
+  const viewDash = $('view-dashboard');
+  const authArea = $('auth-area');
+  const guildListEl = $('guild-list');
+  const modeBadge = $('mode-badge');
+  const toastEl = $('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function setView(showDashboard) {
+    viewLanding.hidden = showDashboard;
+    viewDash.hidden = !showDashboard;
+  }
+
+  function renderAuthHeader(user) {
+    if (!user) {
+      authArea.innerHTML = `<button class="btn discord sm" type="button" id="btn-login-nav">Iniciar con Discord</button>`;
+      $('btn-login-nav').addEventListener('click', loginWithDiscord);
+      return;
+    }
+    const avatar = user.avatar || './tsuki-avatar.png';
+    authArea.innerHTML = `
+      <span class="user-pill">
+        <img src="${avatar}" alt="" onerror="this.src='./tsuki-avatar.png'">
+        <span>${user.name}</span>
+      </span>
+      <button class="btn sm" type="button" id="btn-logout">Salir</button>
+    `;
+    $('btn-logout').addEventListener('click', logout);
+  }
+
+  function updatePreview() {
+    const guild = guilds.find(g => g.id === activeGuildId);
+    const raw = $('cfg-welcome-msg').value || DEFAULT_CFG.welcome_message;
+    const text = raw
+      .replaceAll('{user}', `@${currentUser?.name || 'miembro'}`)
+      .replaceAll('{server}', guild?.name || 'tu servidor');
+    $('welcome-preview').textContent = text;
+  }
+
+  function fillForm(cfg) {
+    $('cfg-prefix').value = cfg.prefix ?? DEFAULT_CFG.prefix;
+    $('cfg-lang').value = cfg.lang ?? DEFAULT_CFG.lang;
+    $('cfg-log-channel').value = cfg.log_channel_id ?? '';
+    $('cfg-welcome-channel').value = cfg.welcome_channel_id ?? '';
+    $('cfg-welcome-msg').value = cfg.welcome_message ?? DEFAULT_CFG.welcome_message;
+    $('mod-moderation').checked = Boolean(cfg.mod_moderation);
+    $('mod-welcome').checked = Boolean(cfg.mod_welcome);
+    $('mod-reminders').checked = Boolean(cfg.mod_reminders);
+    $('mod-fun').checked = Boolean(cfg.mod_fun);
+    $('save-hint').textContent = 'Cambios sincronizados';
+    updatePreview();
+  }
+
+  function readForm() {
+    return {
+      guild_id: activeGuildId,
+      prefix: $('cfg-prefix').value.trim() || 't!',
+      lang: $('cfg-lang').value,
+      log_channel_id: $('cfg-log-channel').value.trim(),
+      welcome_channel_id: $('cfg-welcome-channel').value.trim(),
+      welcome_message: $('cfg-welcome-msg').value.trim() || DEFAULT_CFG.welcome_message,
+      mod_moderation: $('mod-moderation').checked,
+      mod_welcome: $('mod-welcome').checked,
+      mod_reminders: $('mod-reminders').checked,
+      mod_fun: $('mod-fun').checked,
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  async function loadGuildConfig(guildId) {
+    activeGuildId = guildId;
+    const guild = guilds.find(g => g.id === guildId);
+    $('dash-guild-name').textContent = guild ? guild.name : 'Servidor';
+    document.querySelectorAll('.guild-btn').forEach(b => {
+      b.setAttribute('aria-current', String(b.dataset.id === guildId));
+    });
+
+    if (isDemo || !supabaseClient) {
+      const saved = localStorage.getItem(`tsuki_cfg_${guildId}`);
+      fillForm(saved ? JSON.parse(saved) : DEFAULT_CFG);
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from('guild_configs')
+      .select('*')
+      .eq('guild_id', guildId)
+      .maybeSingle();
+
+    if (error) {
+      showToast('No se pudo leer Supabase; usando valores base');
+      fillForm(DEFAULT_CFG);
+      return;
+    }
+    fillForm(data || DEFAULT_CFG);
+  }
+
+  function renderGuilds() {
+    guildListEl.innerHTML = guilds.map(g => `
+      <button class="guild-btn" type="button" data-id="${g.id}" aria-current="${g.id === activeGuildId}">
+        <span class="guild-icon">${g.initials}</span>
+        <span class="guild-info">
+          <strong>${g.name}</strong>
+          <small>${g.members}</small>
+        </span>
+      </button>
+    `).join('');
+    guildListEl.querySelectorAll('.guild-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadGuildConfig(btn.dataset.id));
+    });
+  }
+
+  async function fetchAdminGuilds(providerToken) {
+    if (!providerToken) return DEMO_GUILDS;
+    try {
+      const res = await fetch('https://discord.com/api/v10/users/@me/guilds', {
+        headers: { Authorization: `Bearer ${providerToken}` }
+      });
+      if (!res.ok) return DEMO_GUILDS;
+      const all = await res.json();
+      // Bit 0x20 = MANAGE_GUILD, 0x8 = ADMINISTRATOR
+      const admin = all.filter(g => (BigInt(g.permissions) & 0x28n) !== 0n);
+      if (!admin.length) return [];
+      return admin.map(g => ({
+        id: g.id,
+        name: g.name,
+        members: g.owner ? 'Propietario' : 'Administrador',
+        initials: g.name.slice(0, 2).toUpperCase()
+      }));
+    } catch {
+      return DEMO_GUILDS;
+    }
+  }
+
+  async function loginWithDiscord() {
+    if (!supabaseClient) {
+      startDemoMode('Configura SUPABASE_URL y KEY para OAuth2 real');
+      return;
+    }
+    await supabaseClient.auth.signInWithOAuth({
+      provider: 'discord',
+      options: {
+        scopes: 'identify guilds',
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+  }
+
+  function startDemoMode(notice) {
+    isDemo = true;
+    currentUser = { name: 'Jean', avatar: './tsuki-avatar.png' };
+    guilds = DEMO_GUILDS;
+    modeBadge.textContent = 'Modo demo local';
+    modeBadge.classList.add('demo');
+    renderAuthHeader(currentUser);
+    renderGuilds();
+    setView(true);
+    loadGuildConfig(guilds[0].id);
+    if (notice) showToast(notice);
+  }
+
+  async function logout() {
+    if (supabaseClient && !isDemo) await supabaseClient.auth.signOut();
+    isDemo = false;
+    currentUser = null;
+    renderAuthHeader(null);
+    setView(false);
+  }
+
+  $('btn-login-nav').addEventListener('click', loginWithDiscord);
+  $('btn-login-hero').addEventListener('click', loginWithDiscord);
+  $('btn-demo').addEventListener('click', () => startDemoMode('Probando panel en local'));
+  $('link-home').addEventListener('click', e => { e.preventDefault(); setView(false); });
+  $('link-dash').addEventListener('click', e => {
+    e.preventDefault();
+    if (currentUser) setView(true);
+    else startDemoMode('Inicia sesión con Discord o usa modo demo');
+  });
+
+  $('cfg-welcome-msg').addEventListener('input', updatePreview);
+  $('config-form').addEventListener('input', () => {
+    $('save-hint').textContent = 'Cambios sin guardar…';
+  });
+
+  $('config-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!activeGuildId) return;
+    const payload = readForm();
+
+    if (isDemo || !supabaseClient) {
+      localStorage.setItem(`tsuki_cfg_${activeGuildId}`, JSON.stringify(payload));
+      $('save-hint').textContent = 'Guardado en este navegador (demo)';
+      showToast('Guardado en modo demo');
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from('guild_configs')
+      .upsert(payload, { onConflict: 'guild_id' });
+
+    if (error) {
+      showToast('Error al guardar en Supabase');
+      return;
+    }
+    $('save-hint').textContent = 'Guardado en Supabase';
+    showToast('Configuración guardada');
+  });
+
+  // Arranque: detectar sesión activa de Discord/Supabase
+  async function init() {
+    if (!supabaseClient) return;
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) return;
+
+    isDemo = false;
+    const u = session.user;
+    currentUser = {
+      name: u.user_metadata?.full_name || u.user_metadata?.name || 'Usuario',
+      avatar: u.user_metadata?.avatar_url || './tsuki-avatar.png'
+    };
+    modeBadge.textContent = 'Conectado con Discord';
+    modeBadge.classList.remove('demo');
+    renderAuthHeader(currentUser);
+    guilds = await fetchAdminGuilds(session.provider_token);
+    renderGuilds();
+    setView(true);
+    if (guilds.length) loadGuildConfig(guilds[0].id);
+  }
+
+  init();
 })();
 </script>
 </body>
