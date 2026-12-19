@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tsuki — Bot de Discord · tsuki.lat</title>
-<meta name="description" content="Tsuki en tsuki.lat: bot de Discord con estética anime nocturna, moderación discreta, utilidades y comunidad.">
+<meta name="description" content="Tsuki en tsuki.lat: bot de Discord con estética azul nocturno, moderación discreta, utilidades y comunidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --bg:#0b0d17;
-  --surface:#121626;
-  --surface-2:#191f36;
-  --text:#f7f5ff;
-  --muted:#b3b8d4;
-  --line:#272f4d;
-  --sakura:#ff8fb1;
-  --moon:#a5b4fc;
-  --mint:#6ee7b7;
-  --ink:#140d1b;
+  --bg:#090d1e;
+  --surface:#101733;
+  --surface-2:#172147;
+  --text:#f4f7ff;
+  --muted:#9ba8d9;
+  --line:#24315e;
+  --cobalt:#6b9bff;
+  --ice:#cfe0ff;
+  --meteor:#c57b66;
+  --ink:#070b1a;
   --font-display:'Fredoka',system-ui,sans-serif;
   --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
@@ -42,40 +42,39 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 code{font-family:var(--font-mono);font-size:.84em}
-:focus-visible{outline:2px solid var(--sakura);outline-offset:3px;border-radius:6px}
-::selection{background:var(--sakura);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+::selection{background:var(--cobalt);color:var(--ink)}
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
-/* Cielo ambiental */
-.sky-glow{
+/* Capa atmosférica inspirada en el banner */
+.sky-layer{
   position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
-    radial-gradient(48rem 30rem at 82% 16%,color-mix(in srgb,var(--sakura) 18%,transparent),transparent 70%),
-    radial-gradient(42rem 28rem at 15% 78%,color-mix(in srgb,var(--moon) 16%,transparent),transparent 70%),
-    radial-gradient(26rem 20rem at 55% 45%,color-mix(in srgb,var(--mint) 8%,transparent),transparent 72%);
-  transform:translate3d(0,calc(var(--p,0) * -40px),0);
+    radial-gradient(56rem 34rem at 75% 12%,color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 70%),
+    radial-gradient(38rem 26rem at 18% 82%,rgba(91,66,145,.24),transparent 72%),
+    linear-gradient(180deg,#080c1c 0%,#0b1129 55%,#090d1e 100%);
+  transform:translate3d(0,calc(var(--p,0) * -36px),0);
 }
 .progress{
   position:fixed;inset:0 0 auto 0;height:3px;z-index:60;
-  background:linear-gradient(90deg,var(--moon),var(--sakura),var(--mint));
+  background:linear-gradient(90deg,var(--cobalt),var(--ice),var(--meteor));
   transform-origin:0 50%;transform:scaleX(var(--p,0));
   pointer-events:none;
 }
 
-/* Header */
 header.top{
   position:sticky;top:0;z-index:40;
   backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 76%,transparent);
-  border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);
 }
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.35rem}
 .brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.55rem;font-weight:600}
-.brand-dot{
-  width:.7rem;height:.7rem;border-radius:50%;
-  background:linear-gradient(135deg,var(--sakura),var(--moon));
-  box-shadow:0 0 14px color-mix(in srgb,var(--sakura) 75%,transparent);
+.brand-gem{
+  width:.72rem;height:.72rem;transform:rotate(45deg);border-radius:2px;
+  background:linear-gradient(135deg,var(--ice),var(--cobalt));
+  box-shadow:0 0 14px color-mix(in srgb,var(--cobalt) 80%,transparent);
 }
 .brand small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
 
@@ -83,7 +82,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav-desktop a{color:var(--muted);position:relative;padding:.25rem 0;transition:color .25s}
 .nav-desktop a::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:99px;
-  background:linear-gradient(90deg,var(--sakura),var(--moon));
+  background:linear-gradient(90deg,var(--cobalt),var(--ice));
   transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out);
 }
 .nav-desktop a:hover,.nav-desktop a[aria-current="true"]{color:var(--text)}
@@ -96,125 +95,133 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .drawer{display:none;padding:0 var(--gutter) 1.2rem;border-bottom:1px solid var(--line);background:var(--bg)}
 .drawer.open{display:grid;gap:.6rem}
 .drawer a{color:var(--muted);padding:.25rem 0}
-.drawer a:hover{color:var(--sakura)}
+.drawer a:hover{color:var(--ice)}
 
-/* Botones */
 .btn{
   display:inline-flex;align-items:center;gap:.55rem;
   padding:.88rem 1.5rem;border-radius:999px;font-weight:600;font-size:.94rem;cursor:pointer;
   border:1px solid var(--line);background:var(--surface);
   transition:transform .45s var(--ease-spring),background .25s,border-color .25s,color .25s;
 }
-.btn:hover{transform:translateY(-2px);border-color:var(--moon)}
+.btn:hover{transform:translateY(-2px);border-color:var(--cobalt)}
 .btn:active{transform:scale(.96);transition-duration:.08s}
-.btn.sakura{
-  background:linear-gradient(135deg,var(--sakura),#ffb8d0);
+.btn.cobalt{
+  background:linear-gradient(135deg,var(--cobalt),var(--ice));
   color:var(--ink);border-color:transparent;
 }
-.btn.sakura:hover{filter:brightness(1.05)}
-.ghost-link{font-weight:600;font-size:.93rem;color:var(--moon);padding:.35rem .1rem}
-.ghost-link:hover{color:var(--sakura)}
+.btn.cobalt:hover{filter:brightness(1.06)}
+.ghost-link{font-weight:600;font-size:.93rem;color:var(--ice);padding:.35rem .1rem}
+.ghost-link:hover{color:var(--meteor)}
 
 /* Hero */
-.hero{padding:clamp(2.75rem,6.5vw,5.5rem) 0 clamp(3.5rem,7vw,5.75rem)}
+.hero{padding:clamp(2.75rem,6.5vw,5.25rem) 0 clamp(3.5rem,7vw,5.5rem)}
 .hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
   gap:clamp(2rem,4vw,3.5rem);align-items:center;
 }
 .pill{
   display:inline-flex;align-items:center;gap:.5rem;
-  padding:.35rem .85rem;border-radius:999px;
-  background:color-mix(in srgb,var(--sakura) 14%,var(--surface));
-  border:1px solid color-mix(in srgb,var(--sakura) 38%,transparent);
-  color:#ffd4e3;font-family:var(--font-mono);font-size:.76rem;margin-bottom:1.15rem;
+  padding:.36rem .88rem;border-radius:999px;
+  background:color-mix(in srgb,var(--cobalt) 16%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--cobalt) 42%,transparent);
+  color:var(--ice);font-family:var(--font-mono);font-size:.76rem;margin-bottom:1.15rem;
 }
 .hero h1{
-  font-family:var(--font-display);font-weight:600;line-height:1.02;letter-spacing:-.02em;
-  font-size:clamp(2.8rem,6.6vw,5.6rem);
+  font-family:var(--font-display);font-weight:600;line-height:1.03;letter-spacing:-.02em;
+  font-size:clamp(2.8rem,6.5vw,5.5rem);
 }
-.grad-text{
-  background:linear-gradient(95deg,var(--sakura) 0%,#ffd7e6 45%,var(--moon) 100%);
+.grad-title{
+  background:linear-gradient(95deg,#ffffff 0%,var(--ice) 48%,var(--cobalt) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .lead{max-width:34rem;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.08rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
 
-/* Tarjeta Waifu / Mascota SVG */
-.waifu-card{
-  position:relative;border-radius:26px;padding:1.25rem;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--surface-2) 85%,transparent),color-mix(in srgb,var(--surface) 92%,transparent));
-  border:1px solid color-mix(in srgb,var(--sakura) 28%,var(--line));
+/* Marco de avatar inspirada en la foto de perfil glitch-cobalto */
+.avatar-frame{
+  position:relative;border-radius:26px;padding:1.15rem;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface-2) 90%,transparent),var(--surface));
+  border:1px solid color-mix(in srgb,var(--cobalt) 35%,var(--line));
   transform:translate3d(0,calc(var(--p,0) * -22px),0);
-  transition:border-color .35s;
 }
-.waifu-card:hover{border-color:color-mix(in srgb,var(--sakura) 65%,transparent)}
-.waifu-stage{position:relative;aspect-ratio:4/4.3;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#292652,#0d1020 75%)}
-.waifu-stage svg{width:100%;height:100%;display:block}
-.float-slow{animation:floatY 5.5s ease-in-out infinite;transform-origin:center}
-.twinkle{animation:twinkle 2.8s ease-in-out infinite}
-.twinkle.d2{animation-delay:.9s}
-.twinkle.d3{animation-delay:1.7s}
-.waifu-bar{
+.avatar-stage{
+  position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#284399,#0a1026 78%);
+}
+.avatar-stage img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s var(--ease-out),filter .4s;
+}
+.avatar-frame:hover .avatar-stage img{transform:scale(1.03)}
+.glitch-bars{
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0 11px,
+    rgba(107,155,255,.08) 11px 12px
+  );
+}
+.avatar-meta{
   margin-top:.85rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;
   font-family:var(--font-mono);font-size:.76rem;color:var(--muted);
 }
-.mood-btn{
+.pulse-btn{
   background:var(--bg);border:1px solid var(--line);border-radius:999px;
-  padding:.3rem .75rem;font-size:.74rem;color:var(--mint);cursor:pointer;
+  padding:.32rem .78rem;font-size:.74rem;color:var(--ice);cursor:pointer;
   transition:transform .35s var(--ease-spring),border-color .25s;
 }
-.mood-btn:hover{transform:scale(1.04);border-color:var(--mint)}
+.pulse-btn:hover{transform:scale(1.04);border-color:var(--cobalt)}
+.avatar-stage.is-glitch img{
+  filter:hue-rotate(18deg) contrast(1.18) saturate(1.25);
+  animation:microShift .32s steps(2,end) 2;
+}
 
 .strip{
   margin-top:clamp(2.75rem,5vw,4rem);padding-top:1.25rem;
   border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
 }
-.strip dt{font-family:var(--font-mono);font-size:.74rem;color:var(--moon)}
+.strip dt{font-family:var(--font-mono);font-size:.74rem;color:var(--cobalt)}
 .strip dd{margin-top:.2rem;font-size:.95rem}
 
-/* Reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
 
-/* Secciones */
 section{padding:clamp(4rem,7.5vw,6.25rem) 0}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.4rem}
-.kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--sakura);display:block;margin-bottom:.4rem}
-.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.06}
+.sec-head{margin-bottom:2.25rem}
+.kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--meteor);display:block;margin-bottom:.35rem}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.06}
 
-/* Tarjetas con spotlight reactivo */
 .spot{
   position:relative;border-radius:20px;background:var(--surface);border:1px solid var(--line);
   padding:1.5rem;overflow:hidden;
 }
 .spot::before{
   content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sakura) 18%,transparent),transparent 70%);
+  background:radial-gradient(270px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 70%);
   opacity:0;transition:opacity .35s;
 }
 .spot:hover::before{opacity:1}
 
 .manifest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.manifest-grid h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:.45rem;color:#ffe4ee}
+.manifest-grid h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:.45rem;color:var(--ice)}
 .manifest-grid p{color:var(--muted);font-size:.95rem}
 .tag-pill{
   display:inline-block;font-family:var(--font-mono);font-size:.72rem;
-  padding:.2rem .55rem;border-radius:999px;margin-bottom:.85rem;
-  background:color-mix(in srgb,var(--moon) 16%,transparent);color:var(--moon);
+  padding:.2rem .58rem;border-radius:999px;margin-bottom:.85rem;
+  background:color-mix(in srgb,var(--cobalt) 16%,transparent);color:var(--ice);
 }
 
-/* Catálogo */
 .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
 .chip{
   background:var(--surface);border:1px solid var(--line);border-radius:999px;
   padding:.5rem 1.05rem;font-size:.88rem;color:var(--muted);cursor:pointer;
   transition:transform .4s var(--ease-spring),background .25s,color .25s,border-color .25s;
 }
-.chip:hover{color:var(--text);border-color:var(--sakura)}
+.chip:hover{color:var(--text);border-color:var(--cobalt)}
 .chip:active{transform:scale(.94)}
 .chip[aria-pressed="true"]{
-  background:linear-gradient(135deg,var(--sakura),var(--moon));
+  background:linear-gradient(135deg,var(--cobalt),var(--ice));
   color:var(--ink);border-color:transparent;font-weight:700;
 }
 
@@ -224,19 +231,18 @@ section{padding:clamp(4rem,7.5vw,6.25rem) 0}
 .cmd-top h3{font-family:var(--font-display);font-size:1.35rem}
 .badge-cat{
   font-family:var(--font-mono);font-size:.72rem;padding:.2rem .6rem;border-radius:999px;
-  background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint);
+  background:color-mix(in srgb,var(--meteor) 20%,transparent);color:#f3c4b5;
 }
 .cmd-card p{color:var(--muted);font-size:.94rem;margin-bottom:.95rem}
 .syn-list{display:flex;flex-wrap:wrap;gap:.45rem}
 .copy-cmd{
   background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:.42rem .72rem;font-family:var(--font-mono);font-size:.79rem;color:#ffd2e2;
+  padding:.42rem .72rem;font-family:var(--font-mono);font-size:.79rem;color:var(--ice);
   cursor:pointer;transition:transform .35s var(--ease-spring),border-color .2s,color .2s;
 }
-.copy-cmd:hover{border-color:var(--sakura);transform:translateY(-1px)}
-.copy-cmd.copied{border-color:var(--mint);color:var(--mint)}
+.copy-cmd:hover{border-color:var(--cobalt);transform:translateY(-1px)}
+.copy-cmd.copied{border-color:#7ce0b3;color:#9ef2cc}
 
-/* Canal de ejemplo */
 .flow-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.5rem 2.5rem;align-items:start}
 .chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .chat-head{
@@ -248,22 +254,19 @@ section{padding:clamp(4rem,7.5vw,6.25rem) 0}
 .msg + .msg{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .ava{
   width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
-  font-weight:700;background:var(--surface-2);border:1px solid var(--line);
+  font-weight:700;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;
 }
-.ava.tsuki{
-  background:linear-gradient(135deg,var(--sakura),var(--moon));
-  color:var(--ink);border:0;font-family:var(--font-display);font-size:1.25rem;
-}
+.ava.tsuki{background:linear-gradient(135deg,var(--cobalt),var(--ice));color:var(--ink);border:0;font-family:var(--font-display);font-size:1.25rem}
 .who{font-weight:600;font-size:.94rem}
 .who time{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
 .bot-tag{
-  font-family:var(--font-mono);font-size:.64rem;background:var(--moon);color:var(--ink);
+  font-family:var(--font-mono);font-size:.64rem;background:var(--ice);color:var(--ink);
   padding:.08rem .38rem;border-radius:5px;margin-left:.35rem;font-weight:600;
 }
-.cmd-line{font-family:var(--font-mono);font-size:.88rem;color:var(--sakura);margin-top:.25rem}
+.cmd-line{font-family:var(--font-mono);font-size:.88rem;color:var(--cobalt);margin-top:.25rem}
 .card-reply{
   margin-top:.6rem;padding:.8rem 1rem;border-radius:12px;
-  background:var(--bg);border-left:3px solid var(--sakura);font-size:.93rem;
+  background:var(--bg);border-left:3px solid var(--cobalt);font-size:.93rem;
 }
 
 .steps{list-style:none;counter-reset:st;display:grid;gap:1.2rem}
@@ -274,12 +277,11 @@ section{padding:clamp(4rem,7.5vw,6.25rem) 0}
 .steps li::before{
   content:counter(st);position:absolute;left:1.05rem;top:1.1rem;
   width:1.65rem;height:1.65rem;border-radius:50%;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--sakura) 18%,transparent);color:var(--sakura);
+  background:color-mix(in srgb,var(--cobalt) 20%,transparent);color:var(--ice);
   font-family:var(--font-mono);font-size:.8rem;font-weight:600;
 }
 .steps strong{display:block;color:var(--text);margin-bottom:.15rem}
 
-/* FAQ + Notas */
 .dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
 .dual h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:1.15rem}
 .faq-item{border-bottom:1px solid var(--line)}
@@ -287,7 +289,7 @@ section{padding:clamp(4rem,7.5vw,6.25rem) 0}
   width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
   background:none;border:0;padding:1.05rem 0;text-align:left;font-weight:600;cursor:pointer;
 }
-.faq-trigger span{color:var(--sakura);font-family:var(--font-mono);transition:transform .4s var(--ease-spring)}
+.faq-trigger span{color:var(--cobalt);font-family:var(--font-mono);transition:transform .4s var(--ease-spring)}
 .faq-trigger[aria-expanded="true"] span{transform:rotate(45deg)}
 .faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease-out)}
 .faq-panel>div{overflow:hidden}
@@ -297,25 +299,27 @@ section{padding:clamp(4rem,7.5vw,6.25rem) 0}
 .log-card{display:grid;gap:1rem}
 .rel{padding:1.1rem 1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .rel-head{display:flex;gap:.65rem;align-items:baseline;font-family:var(--font-mono);font-size:.82rem}
-.rel-head strong{color:var(--sakura)}
+.rel-head strong{color:var(--ice)}
 .rel-head time{color:var(--muted)}
 .rel ul{margin-top:.5rem;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
 
-/* Footer */
 footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
 .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:end}
 .foot-brand{font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:600}
 .foot-links{display:flex;flex-wrap:wrap;gap:1.35rem;font-size:.93rem}
 .foot-links a{color:var(--muted)}
-.foot-links a:hover{color:var(--sakura)}
+.foot-links a:hover{color:var(--ice)}
 .foot-base{
   margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;
   font-size:.82rem;color:var(--muted);
 }
 
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes microShift{
+  0%{transform:translateX(0)}
+  50%{transform:translateX(-4px)}
+  100%{transform:translateX(4px)}
+}
 
 @media (max-width:920px){
   .hero-grid,.manifest-grid,.cmd-grid,.flow-grid,.dual{grid-template-columns:1fr}
@@ -325,21 +329,20 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sky-glow,.progress,.waifu-card{transform:none}
-  .float-slow,.twinkle{animation:none}
+  .sky-layer,.progress,.avatar-frame{transform:none}
   .js .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
-<div class="sky-glow" aria-hidden="true"></div>
+<div class="sky-layer" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Tsuki <small>tsuki.lat</small></a>
+    <a class="brand" href="#top"><span class="brand-gem" aria-hidden="true"></span>Tsuki <small>tsuki.lat</small></a>
     <nav class="nav-desktop" aria-label="Navegación">
-      <a href="#manifiesto">Vibra</a>
+      <a href="#manifiesto">Identidad</a>
       <a href="#catalogo">Comandos</a>
       <a href="#flujo">En canal</a>
       <a href="#notas">FAQ y notas</a>
@@ -347,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menú</button>
   </div>
   <div class="drawer" id="drawer">
-    <a href="#manifiesto">Vibra</a>
+    <a href="#manifiesto">Identidad</a>
     <a href="#catalogo">Comandos</a>
     <a href="#flujo">En canal</a>
     <a href="#notas">FAQ y notas</a>
@@ -359,89 +362,29 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="pill reveal">月 · Bot informativo · Sin dashboard</p>
-          <h1 class="reveal" style="--d:70ms">La guardiana nocturna de <span class="grad-text">tu servidor</span>.</h1>
+          <p class="pill reveal">✦ Cobalto nocturno · Sin dashboard</p>
+          <h1 class="reveal" style="--d:70ms">Cielo azul para <span class="grad-title">Tsuki</span>.</h1>
           <p class="lead reveal" style="--d:140ms">
-            Tsuki acompaña a <strong>Tsuki Bot Social &amp; Chill</strong> y comunidades en español con estética anime,
-            moderación limpia, recordatorios y juegos cortos — todo desde el chat.
+            Guía informativa del bot en <strong>tsuki.lat</strong> y su comunidad <strong>Tsuki Bot Social &amp; Chill</strong>:
+            moderación discreta, recordatorios, perfiles y juegos desde el chat.
           </p>
           <div class="actions reveal" style="--d:210ms">
-            <a class="btn sakura" href="#catalogo" data-invite>Invitar a Tsuki</a>
+            <a class="btn cobalt" href="#catalogo" data-invite>Invitar a Tsuki</a>
             <a class="ghost-link" href="#catalogo">Ver comandos →</a>
-            <a class="ghost-link" href="#notas" data-community>Servidor social</a>
+            <a class="ghost-link" href="#notas" data-community>Comunidad</a>
           </div>
         </div>
 
-        <aside class="waifu-card reveal" style="--d:160ms" aria-label="Ilustración de Tsuki">
-          <div class="waifu-stage">
-            <svg viewBox="0 0 360 390" role="img" aria-label="Mascota estilo anime de Tsuki bajo una luna rosada">
-              <defs>
-                <radialGradient id="halo" cx="50%" cy="38%" r="48%">
-                  <stop offset="0%" stop-color="#ff8fb1" stop-opacity=".42"/>
-                  <stop offset="60%" stop-color="#a5b4fc" stop-opacity=".14"/>
-                  <stop offset="100%" stop-color="#0d1020" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#c4b5fd"/>
-                  <stop offset="55%" stop-color="#ff8fb1"/>
-                  <stop offset="100%" stop-color="#6d5dfc"/>
-                </linearGradient>
-                <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#ffd1e2"/>
-                  <stop offset="100%" stop-color="#6ee7b7"/>
-                </linearGradient>
-              </defs>
-
-              <circle cx="180" cy="175" r="145" fill="url(#halo)"/>
-              <circle cx="180" cy="150" r="84" fill="none" stroke="#ff8fb1" stroke-opacity=".35" stroke-dasharray="5 8"/>
-
-              <!-- Estrellas -->
-              <path class="twinkle" d="M62 72l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ffd6e6"/>
-              <path class="twinkle d2" d="M304 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#a5b4fc"/>
-              <path class="twinkle d3" d="M286 278l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#6ee7b7"/>
-
-              <g class="float-slow">
-                <!-- Coletas -->
-                <path d="M104 128c-42 18-56 76-36 138 14-24 22-35 34-40-8 25-6 52 6 70 16-32 16-86 10-138z" fill="url(#hair)"/>
-                <path d="M256 128c42 18 56 76 36 138-14-24-22-35-34-40 8 25 6 52-6 70-16-32-16-86-10-138z" fill="url(#hair)"/>
-
-                <!-- Hombros / uniforme -->
-                <path d="M98 352c8-56 38-86 82-86s74 30 82 86z" fill="#1d2340" stroke="#a5b4fc" stroke-opacity=".4"/>
-                <path d="M142 269l38 42 38-42-14 28h-48z" fill="#fff5fa"/>
-                <path d="M167 302h26l8 36-21 15-21-15z" fill="#ff8fb1"/>
-
-                <!-- Cabeza -->
-                <ellipse cx="180" cy="176" rx="64" ry="69" fill="#ffe8e2"/>
-
-                <!-- Mejillas -->
-                <ellipse cx="138" cy="196" rx="13" ry="6.5" fill="#ff8fb1" opacity=".45"/>
-                <ellipse cx="222" cy="196" rx="13" ry="6.5" fill="#ff8fb1" opacity=".45"/>
-
-                <!-- Ojos -->
-                <g id="eyes">
-                  <ellipse cx="149" cy="180" rx="10" ry="13" fill="#231942"/>
-                  <circle cx="145" cy="175" r="4" fill="#fff"/>
-                  <circle cx="153" cy="185" r="2" fill="#ff8fb1"/>
-                  <ellipse cx="211" cy="180" rx="10" ry="13" fill="#231942"/>
-                  <circle cx="207" cy="175" r="4" fill="#fff"/>
-                  <circle cx="215" cy="185" r="2" fill="#ff8fb1"/>
-                </g>
-
-                <!-- Boca (cambia con el botón de humor) -->
-                <path id="mouth" d="M169 208q11 11 22 0" fill="none" stroke="#b84a72" stroke-width="3.2" stroke-linecap="round"/>
-
-                <!-- Flequillo -->
-                <path d="M114 176c2-58 30-90 66-90s64 32 66 90c-12-26-24-40-34-46-6 24-16 40-26 48-4-20-8-32-12-38-10 22-22 36-36 46-6-18-10-28-14-34-10 12-20 24-30 34z" fill="url(#hair)"/>
-
-                <!-- Lazo lunar -->
-                <path d="M180 100l-28-16 6 24 22-6 22 6 6-24z" fill="url(#ribbon)"/>
-                <circle cx="180" cy="100" r="8" fill="#fef08a"/>
-              </g>
-            </svg>
+        <aside class="avatar-frame reveal" style="--d:160ms" aria-label="Avatar de Tsuki">
+          <div class="avatar-stage" id="avatar-stage">
+            <!-- Coloca aquí la ruta real de tu foto de perfil (ej. ./tsuki-avatar.png) -->
+            <img src="./tsuki-avatar.png" alt="Foto de perfil de Tsuki con estética azul y destellos" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <div style="display:none;place-items:center;height:100%;font-family:var(--font-display);font-size:4.5rem;color:var(--ice)">月</div>
+            <div class="glitch-bars" aria-hidden="true"></div>
           </div>
-          <div class="waifu-bar">
-            <span>Tsuki-chan · modo noche</span>
-            <button class="mood-btn" type="button" id="mood-btn">Cambiar gesto</button>
+          <div class="avatar-meta">
+            <span>Avatar · modo glitch</span>
+            <button class="pulse-btn" type="button" id="pulse-btn">Pulso estelar</button>
           </div>
         </aside>
       </div>
@@ -449,7 +392,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
       <dl class="strip">
         <div><dt>Dominio</dt><dd>tsuki.lat</dd></div>
         <div><dt>Comunidad</dt><dd>Tsuki Bot Social &amp; Chill</dd></div>
-        <div><dt>Formato</dt><dd>Guía informativa · 0% panel</dd></div>
+        <div><dt>Formato</dt><dd>Informativo · 0% panel</dd></div>
       </dl>
     </div>
   </section>
@@ -457,26 +400,24 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
   <section id="manifiesto">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <span class="kicker">01 / Identidad</span>
-          <h2>Personaje con utilidad real</h2>
-        </div>
+        <span class="kicker">01 / Identidad</span>
+        <h2>Misma noche, sin ruido extra</h2>
       </div>
       <div class="manifest-grid">
         <article class="spot reveal">
           <span class="tag-pill">Social &amp; Chill</span>
-          <h3>Ambiente que engancha</h3>
-          <p>Perfiles, cumpleaños y dinámicas ligeras para que el chat no se sienta frío ni corporativo.</p>
+          <h3>Comunidad viva</h3>
+          <p>Perfiles, cumpleaños y dinámicas ligeras pensadas para charlar en español.</p>
         </article>
         <article class="spot reveal" style="--d:70ms">
           <span class="tag-pill">Moderación</span>
-          <h3>Orden sin drama</h3>
-          <p>Aislamientos temporales, avisos y registros discretos cuando alguien cruza la línea.</p>
+          <h3>Control limpio</h3>
+          <p>Aislamientos temporales, avisos y registros discretos cuando hace falta.</p>
         </article>
         <article class="spot reveal" style="--d:140ms">
           <span class="tag-pill">Utilidades</span>
-          <h3>Comandos al grano</h3>
-          <p>Recordatorios, zonas horarias y encuestas rápidas sin depender de un dashboard externo.</p>
+          <h3>Comandos directos</h3>
+          <p>Recordatorios, zonas horarias y encuestas rápidas sin salir de Discord.</p>
         </article>
       </div>
     </div>
@@ -485,10 +426,8 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
   <section id="catalogo">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <span class="kicker">02 / Catálogo</span>
-          <h2>Comandos listos para copiar</h2>
-        </div>
+        <span class="kicker">02 / Catálogo</span>
+        <h2>Comandos listos para copiar</h2>
       </div>
 
       <div class="filters" role="group" aria-label="Filtrar comandos">
@@ -508,7 +447,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
             <button class="copy-cmd" type="button" data-copy="/perfil editar">/perfil editar</button>
           </div>
         </article>
-
         <article class="spot cmd-card" data-cat="soc">
           <div class="cmd-top"><h3>Cumpleaños</h3><span class="badge-cat">Social</span></div>
           <p>Avisa en el canal elegido el día exacto y consulta próximos.</p>
@@ -516,7 +454,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
             <button class="copy-cmd" type="button" data-copy="/cumple 10/06">/cumple 10/06</button>
           </div>
         </article>
-
         <article class="spot cmd-card" data-cat="mod">
           <div class="cmd-top"><h3>Silenciar</h3><span class="badge-cat">Moderación</span></div>
           <p>Pausa temporal con duración y registro para el equipo.</p>
@@ -524,16 +461,13 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
             <button class="copy-cmd" type="button" data-copy="/silenciar @usuario 30m">/silenciar @usuario 30m</button>
           </div>
         </article>
-
         <article class="spot cmd-card" data-cat="mod">
           <div class="cmd-top"><h3>Advertencias</h3><span class="badge-cat">Moderación</span></div>
           <p>Historial por persona para revisar contexto antes de sancionar.</p>
           <div class="syn-list">
             <button class="copy-cmd" type="button" data-copy="/advertir @usuario motivo">/advertir @usuario motivo</button>
-            <button class="copy-cmd" type="button" data-copy="/historial @usuario">/historial @usuario</button>
           </div>
         </article>
-
         <article class="spot cmd-card" data-cat="util">
           <div class="cmd-top"><h3>Recordatorios</h3><span class="badge-cat">Utilidades</span></div>
           <p>Avisos por canal o DM para partidas, clases o directos.</p>
@@ -541,7 +475,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
             <button class="copy-cmd" type="button" data-copy="/recordar 1h clip del torneo">/recordar 1h clip del torneo</button>
           </div>
         </article>
-
         <article class="spot cmd-card" data-cat="fun">
           <div class="cmd-top"><h3>Ruleta &amp; Trivia</h3><span class="badge-cat">Juegos</span></div>
           <p>Desempates rápidos y rondas cortas para levantar el ánimo.</p>
@@ -557,15 +490,12 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
   <section id="flujo">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <span class="kicker">03 / En canal</span>
-          <h2>Así se siente en conversación</h2>
-        </div>
+        <span class="kicker">03 / En canal</span>
+        <h2>Así se ve en conversación</h2>
       </div>
-
       <div class="flow-grid">
         <div class="chat reveal">
-          <div class="chat-head"><span># madrugada-chill</span><span>ejemplo</span></div>
+          <div class="chat-head"><span># noche-tsuki</span><span>ejemplo</span></div>
           <div class="msg">
             <div class="ava">K</div>
             <div>
@@ -581,7 +511,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
             </div>
           </div>
         </div>
-
         <ol class="steps">
           <li class="reveal"><strong>Pides con slash</strong>Sin menús eternos ni redirecciones.</li>
           <li class="reveal" style="--d:70ms"><strong>Respuesta corta</strong>Solo el dato útil para seguir el hilo.</li>
@@ -597,18 +526,13 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
         <h2>Preguntas frecuentes</h2>
         <div class="faq-item">
           <button class="faq-trigger" type="button" aria-expanded="false">¿Tiene dashboard web? <span>+</span></button>
-          <div class="faq-panel"><div><p>No. La idea es mantener todo simple y directo desde Discord.</p></div></div>
+          <div class="faq-panel"><div><p>No. La configuración se mantiene directa en Discord.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-trigger" type="button" aria-expanded="false">¿Qué guarda en base de datos? <span>+</span></button>
           <div class="faq-panel"><div><p>Solo perfiles, cumpleaños, recordatorios pendientes e historial de moderación.</p></div></div>
         </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Dónde pido soporte o ideas? <span>+</span></button>
-          <div class="faq-panel"><div><p>En Tsuki Bot Social &amp; Chill, donde se prueban cambios antes de sacar versión.</p></div></div>
-        </div>
       </div>
-
       <div>
         <h2>Notas de versión</h2>
         <div class="log-card">
@@ -631,7 +555,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     <div class="foot-grid">
       <p class="foot-brand">tsuki.lat</p>
       <div class="foot-links">
-        <a href="#manifiesto">Vibra</a>
+        <a href="#manifiesto">Identidad</a>
         <a href="#catalogo">Comandos</a>
         <a href="https://tsuki.lat" rel="noopener">tsuki.lat</a>
         <a href="#" data-invite>Invitar</a>
@@ -647,14 +571,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
 
 <script>
 (() => {
-  const CONFIG = {
-    inviteUrl: '#catalogo',
-    communityUrl: '#notas'
-  };
+  const CONFIG = { inviteUrl: '#catalogo', communityUrl: '#notas' };
   document.querySelectorAll('[data-invite]').forEach(a => { if (CONFIG.inviteUrl.startsWith('http')) a.href = CONFIG.inviteUrl; });
   document.querySelectorAll('[data-community]').forEach(a => { if (CONFIG.communityUrl.startsWith('http')) a.href = CONFIG.communityUrl; });
 
-  // Menú móvil
   const btnMenu = document.querySelector('.menu-btn');
   const drawer = document.getElementById('drawer');
   if (btnMenu && drawer) {
@@ -669,7 +589,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     }));
   }
 
-  // Spotlight en tarjetas
   document.querySelectorAll('.spot').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
@@ -678,24 +597,16 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     });
   });
 
-  // Cambio de gesto de la mascota
-  const moods = [
-    { label: 'Cambiar gesto', d: 'M169 208q11 11 22 0' },
-    { label: 'Modo gatito', d: 'M166 208q5.5 7 11 0q5.5 7 11 0' },
-    { label: 'Sorpresa', d: 'M174 208a6 7 0 1 0 12 0a6 7 0 1 0-12 0' }
-  ];
-  let moodIdx = 0;
-  const moodBtn = document.getElementById('mood-btn');
-  const mouth = document.getElementById('mouth');
-  if (moodBtn && mouth) {
-    moodBtn.addEventListener('click', () => {
-      moodIdx = (moodIdx + 1) % moods.length;
-      mouth.setAttribute('d', moods[moodIdx].d);
-      moodBtn.textContent = moods[moodIdx].label;
+  const pulseBtn = document.getElementById('pulse-btn');
+  const stage = document.getElementById('avatar-stage');
+  if (pulseBtn && stage) {
+    pulseBtn.addEventListener('click', () => {
+      stage.classList.remove('is-glitch');
+      void stage.offsetWidth;
+      stage.classList.add('is-glitch');
     });
   }
 
-  // Revelación
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = [...document.querySelectorAll('.reveal')];
   if (reduced || !('IntersectionObserver' in window)) {
@@ -711,7 +622,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     reveals.forEach(el => io.observe(el));
   }
 
-  // Filtros
   const chips = [...document.querySelectorAll('.chip')];
   const cards = [...document.querySelectorAll('.cmd-card')];
   chips.forEach(chip => chip.addEventListener('click', () => {
@@ -720,7 +630,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
   }));
 
-  // Copiar comandos
   document.querySelectorAll('.copy-cmd').forEach(btn => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy || btn.textContent.trim();
@@ -732,7 +641,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     });
   });
 
-  // FAQ
   document.querySelectorAll('.faq-trigger').forEach(btn => {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
@@ -740,7 +648,6 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
     });
   });
 
-  // Scroll progress + nav activa
   const navLinks = [...document.querySelectorAll('.nav-desktop a')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   let raf = 0;
