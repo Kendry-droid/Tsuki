@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,7 +11,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Paleta: 3 azules + acento estelar */
   --abyss:#070b1a;
   --deep:#0d1533;
   --mid:#1f3b82;
@@ -20,10 +18,8 @@
   --ice:#dce8ff;
   --snow:#f5f8ff;
   --muted:#9fb0de;
-  --line:rgba(159,176,222,.22);
   --ember:#c57b66;
   --ink:#060a18;
-
   --spring:cubic-bezier(.16,1,.3,1);
   --bounce:cubic-bezier(.34,1.56,.64,1);
   --display:'Fredoka',system-ui,sans-serif;
@@ -32,293 +28,312 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0}
-html,body{height:100%}
+html,body{min-height:100%}
 body{
   background:var(--abyss);
   color:var(--snow);
-  font:400 1rem/1.6 var(--body);
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-  padding:1.5rem;
+  font:400 1rem/1.55 var(--body);
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 
-/* Cielo multicapa con parallax */
-.sky{
-  position:fixed;inset:0;z-index:-3;pointer-events:none;
+/* Fondo desordenado: manchas, estrellas y fugaces */
+.bg-chaos{
+  position:fixed;inset:-40px;z-index:-3;pointer-events:none;
   background:
-    radial-gradient(58rem 36rem at 50% 24%,rgba(79,124,255,.24),transparent 68%),
-    radial-gradient(40rem 28rem at 16% 85%,rgba(31,59,130,.45),transparent 72%),
-    linear-gradient(180deg,var(--abyss) 0%,var(--deep) 60%,var(--abyss) 100%);
+    radial-gradient(42rem 28rem at 18% 24%,rgba(79,124,255,.22),transparent 70%),
+    radial-gradient(34rem 24rem at 82% 72%,rgba(31,59,130,.52),transparent 72%),
+    radial-gradient(24rem 18rem at 64% 18%,rgba(197,123,102,.12),transparent 70%),
+    linear-gradient(160deg,var(--abyss) 0%,var(--deep) 55%,#060916 100%);
+  transform:translate3d(calc(var(--mx,0) * -14px),calc(var(--my,0) * -14px),0);
+  transition:transform .6s var(--spring);
 }
-.stars{
-  position:fixed;inset:-48px;z-index:-2;pointer-events:none;
+.starfield{
+  position:fixed;inset:-50px;z-index:-2;pointer-events:none;
   background-image:
-    radial-gradient(1.6px 1.6px at 12% 20%,rgba(245,248,255,.85),transparent),
-    radial-gradient(1px 1px at 26% 74%,rgba(220,232,255,.7),transparent),
-    radial-gradient(2px 2px at 45% 28%,rgba(245,248,255,.9),transparent),
-    radial-gradient(1px 1px at 66% 64%,rgba(220,232,255,.7),transparent),
-    radial-gradient(1.6px 1.6px at 84% 22%,rgba(245,248,255,.85),transparent),
-    radial-gradient(1.2px 1.2px at 90% 78%,rgba(220,232,255,.7),transparent),
-    radial-gradient(1.4px 1.4px at 36% 12%,rgba(245,248,255,.75),transparent),
-    radial-gradient(1.2px 1.2px at 74% 46%,rgba(220,232,255,.65),transparent);
-  transform:translate3d(var(--px,0px),var(--py,0px),0);
+    radial-gradient(1.8px 1.8px at 8% 16%,rgba(245,248,255,.9),transparent),
+    radial-gradient(1.2px 1.2px at 22% 84%,rgba(220,232,255,.75),transparent),
+    radial-gradient(2.2px 2.2px at 41% 12%,rgba(245,248,255,.85),transparent),
+    radial-gradient(1px 1px at 57% 91%,rgba(220,232,255,.7),transparent),
+    radial-gradient(1.6px 1.6px at 78% 28%,rgba(245,248,255,.9),transparent),
+    radial-gradient(1.4px 1.4px at 93% 62%,rgba(220,232,255,.7),transparent),
+    radial-gradient(1.2px 1.2px at 66% 42%,rgba(197,123,102,.75),transparent);
+  transform:translate3d(calc(var(--mx,0) * -28px),calc(var(--my,0) * -28px),0);
   transition:transform .5s var(--spring);
 }
 
-/* Fugaces cobrizas */
 .meteor{
-  position:fixed;top:-24px;left:var(--left,75%);width:130px;height:2px;
+  position:fixed;top:-30px;left:var(--l,70%);width:150px;height:2px;
   border-radius:999px;pointer-events:none;z-index:-1;opacity:0;
   background:linear-gradient(90deg,var(--ember),var(--ice),transparent);
-  transform:rotate(-35deg);
-  animation:shoot var(--dur,6s) linear var(--delay,0s) infinite;
+  animation:streak var(--d,6.2s) linear var(--t,0s) infinite;
 }
-@keyframes shoot{
-  0%{opacity:0;transform:translate3d(120px,-80px,0) rotate(-35deg)}
+@keyframes streak{
+  0%{opacity:0;transform:translate3d(140px,-90px,0) rotate(-34deg)}
   6%{opacity:1}
-  18%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-35deg)}
-  100%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-35deg)}
+  18%{opacity:0;transform:translate3d(-380px,260px,0) rotate(-34deg)}
+  100%{opacity:0;transform:translate3d(-380px,260px,0) rotate(-34deg)}
 }
 
-/* Tarjeta central con tilt suave */
-.card{
-  position:relative;
-  width:min(100%,540px);
-  text-align:center;
-  padding:clamp(2.2rem,5vw,3.1rem) clamp(1.35rem,4vw,2.5rem);
-  border-radius:28px;
-  background:linear-gradient(165deg,rgba(19,31,74,.84),rgba(13,21,51,.78));
-  backdrop-filter:blur(18px);
-  border:1px solid var(--line);
-  box-shadow:0 26px 75px rgba(3,6,20,.62),inset 0 1px 0 rgba(245,248,255,.12);
-  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .45s var(--spring),border-color .3s;
-  animation:cardIn .85s var(--spring) both;
+/* Piezas geométricas sueltas (sin caja que encierre el texto) */
+.shape{
+  position:fixed;pointer-events:none;z-index:-1;
+  transform:translate3d(calc(var(--mx,0) * var(--p,18px)),calc(var(--my,0) * var(--p,18px)),0) rotate(var(--r,0deg));
+  transition:transform .7s var(--spring);
 }
-@keyframes cardIn{
-  from{opacity:0;transform:perspective(900px) translateY(24px) scale(.97)}
-  to{opacity:1;transform:perspective(900px) translateY(0) scale(1)}
+.shape-ring{
+  top:11vh;left:6vw;width:190px;height:190px;border-radius:62% 38% 54% 46% / 44% 61% 39% 56%;
+  border:1.5px solid rgba(220,232,255,.24);
+  animation:morph 11s ease-in-out infinite alternate;
+}
+.shape-shard{
+  bottom:14vh;right:7vw;width:140px;height:44px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(79,124,255,.24),transparent);
+  border:1px solid rgba(220,232,255,.2);
+  --r:-19deg;--p:-24px;
+}
+.shape-diamond{
+  top:64vh;left:14vw;width:34px;height:34px;border-radius:6px;
+  background:rgba(197,123,102,.28);border:1px solid rgba(245,248,255,.3);
+  --r:38deg;--p:32px;
+}
+.shape-px{
+  top:22vh;right:18vw;width:54px;height:54px;
+  background:
+    linear-gradient(90deg,rgba(79,124,255,.45) 0 18px,transparent 18px 36px,rgba(220,232,255,.4) 36px 54px),
+    linear-gradient(rgba(79,124,255,.22) 0 18px,transparent 18px 100%);
+  --r:12deg;--p:-30px;
+}
+@keyframes morph{
+  0%{border-radius:62% 38% 54% 46% / 44% 61% 39% 56%}
+  100%{border-radius:36% 64% 41% 59% / 63% 35% 65% 37%}
 }
 
-/* Marco circular/HUD para la foto real del repo */
-.tsuki-avatar-box{
+/* Escena asimétrica */
+.stage{
   position:relative;
-  width:clamp(132px,24vw,176px);
-  aspect-ratio:1/1;
-  margin:0 auto 1.35rem;
-  border-radius:50%;
-  padding:4px;
-  background:conic-gradient(from 180deg,var(--glow),var(--ice),var(--ember),var(--glow));
-  box-shadow:0 0 38px rgba(79,124,255,.32);
-}
-.tsuki-avatar-box::after{
-  content:"";
-  position:absolute;
-  inset:-7px;
-  border-radius:50%;
-  border:1px dashed rgba(220,232,255,.35);
-  animation:spinSlow 18s linear infinite;
-  pointer-events:none;
-}
-.tsuki-avatar-img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  display:block;
-  background:var(--deep);
-}
-.tsuki-avatar-fallback{
-  display:none;
-  place-items:center;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:var(--deep);
-  color:var(--snow);
-  font-family:var(--display);
-  font-size:2.4rem;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-
-/* Badge / botón "Próximamente" con barrido luminoso y pulso */
-.coming-pill{
-  position:relative;
-  overflow:hidden;
-  display:inline-flex;
+  min-height:100svh;
+  max-width:1160px;
+  margin:0 auto;
+  padding:clamp(2rem,5vw,4.5rem) clamp(1.25rem,4vw,3rem);
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
   align-items:center;
-  gap:.55rem;
-  padding:.48rem 1.15rem;
-  border-radius:999px;
-  border:1px solid rgba(220,232,255,.45);
-  background:linear-gradient(135deg,rgba(79,124,255,.3),rgba(13,21,51,.9));
+  gap:2rem 1rem;
+}
+
+/* Avatar recortado en forma orgánica / glitch (sin marco cuadrado) */
+.avatar-cluster{
+  grid-column:7 / 13;
+  position:relative;
+  justify-self:center;
+  width:min(82vw,370px);
+  transform:translate3d(calc(var(--mx,0) * -12px),calc(var(--my,0) * -12px),0) rotate(-3deg);
+  transition:transform .55s var(--spring);
+}
+.avatar-blob{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:46% 54% 39% 61% / 55% 37% 63% 45%;
+  overflow:hidden;
+  box-shadow:0 24px 80px rgba(4,8,24,.75),0 0 0 2px rgba(220,232,255,.32);
+  animation:blobFloat 7.5s ease-in-out infinite;
+}
+.avatar-blob img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(1.06) rotate(3deg);
+}
+.avatar-fallback{
+  display:none;place-items:center;width:100%;height:100%;
+  background:radial-gradient(circle at 30% 30%,var(--mid),var(--abyss));
+  font-family:var(--display);font-size:4rem;color:var(--snow);
+}
+.arc-tag{
+  position:absolute;right:-10px;bottom:14px;
+  padding:.38rem .85rem;
+  border-radius:14px 4px 18px 8px;
+  background:rgba(13,21,51,.88);
+  border:1px solid rgba(220,232,255,.35);
+  font-family:var(--mono);font-size:.72rem;color:var(--ice);
+  transform:rotate(7deg);
+}
+@keyframes blobFloat{
+  0%,100%{border-radius:46% 54% 39% 61% / 55% 37% 63% 45%;translate:0 0}
+  50%{border-radius:58% 42% 62% 38% / 41% 58% 42% 59%;translate:0 -10px}
+}
+
+/* Tipografía suelta a la izquierda, desplazada */
+.copy{
+  grid-column:1 / 7;
+  grid-row:1;
+  z-index:2;
+  transform:rotate(-1.2deg);
+}
+
+.coming-btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.58rem 1.35rem;
+  border-radius:22px 6px 24px 10px;
+  border:1px solid rgba(220,232,255,.55);
+  background:linear-gradient(125deg,rgba(79,124,255,.42),rgba(13,21,51,.92) 65%,rgba(197,123,102,.32));
   color:var(--snow);
-  font-family:var(--mono);
-  font-size:.76rem;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
   cursor:pointer;
-  box-shadow:0 0 24px rgba(79,124,255,.24),inset 0 1px 0 rgba(255,255,255,.25);
-  transition:transform .45s var(--bounce),border-color .25s,box-shadow .25s;
+  box-shadow:0 10px 30px rgba(79,124,255,.28);
+  transition:transform .45s var(--bounce),border-color .2s;
 }
-.coming-pill:hover{
-  transform:translateY(-2px);
-  border-color:var(--snow);
-  box-shadow:0 0 32px rgba(79,124,255,.42),inset 0 1px 0 rgba(255,255,255,.35);
+.coming-btn:hover{transform:translate(-2px,-3px) rotate(-1deg);border-color:var(--snow)}
+.coming-btn:active{transform:scale(.95)}
+.coming-btn::before{
+  content:"";position:absolute;inset:0;
+  transform:translateX(-140%) skewX(-24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  animation:sweep 3.5s var(--spring) infinite;
 }
-.coming-pill:active{transform:scale(.95)}
-.coming-pill::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  transform:translateX(-130%) skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
-  animation:sheen 3.8s var(--spring) infinite;
+.pulse{
+  width:8px;height:8px;border-radius:2px;transform:rotate(45deg);
+  background:var(--ice);box-shadow:0 0 12px var(--glow);
+  animation:blink 1.9s ease-in-out infinite;
 }
-.coming-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--ice);
-  box-shadow:0 0 10px var(--glow),0 0 18px var(--ice);
-  animation:beacon 2s ease-in-out infinite;
+@keyframes sweep{
+  0%,60%{transform:translateX(-140%) skewX(-24deg)}
+  100%{transform:translateX(240%) skewX(-24deg)}
 }
-@keyframes sheen{
-  0%,62%{transform:translateX(-130%) skewX(-22deg)}
-  100%{transform:translateX(230%) skewX(-22deg)}
-}
-@keyframes beacon{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.35);opacity:.55}
-}
+@keyframes blink{0%,100%{opacity:1;scale:1}50%{opacity:.45;scale:1.35}}
 
 h1{
-  margin-top:.95rem;
-  font-family:var(--display);
-  font-weight:700;
-  font-size:clamp(2.4rem,6vw,3.4rem);
-  line-height:1.02;
-  letter-spacing:-.02em;
-  background:linear-gradient(100deg,var(--snow) 10%,var(--ice) 55%,var(--glow) 100%);
+  margin:.85rem 0 .45rem;
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(3.6rem,11vw,7.4rem);line-height:.92;letter-spacing:-.03em;
+  background:linear-gradient(110deg,var(--snow) 15%,var(--ice) 52%,var(--glow) 95%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.sub{
-  margin:.95rem auto 1.8rem;
-  max-width:30rem;
-  color:var(--muted);
-  font-size:1.02rem;
+
+.lead{
+  max-width:29rem;
+  color:var(--muted);font-size:1.05rem;
+  margin-bottom:1.55rem;
 }
 
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
 .btn{
   display:inline-flex;align-items:center;gap:.5rem;
-  padding:.82rem 1.42rem;border-radius:999px;
-  font-weight:600;font-size:.92rem;text-decoration:none;
-  border:1px solid var(--line);background:rgba(7,11,26,.78);color:var(--snow);
-  transition:transform .42s var(--bounce),border-color .22s,filter .22s;
+  padding:.82rem 1.45rem;text-decoration:none;font-weight:600;font-size:.92rem;
+  color:var(--snow);background:rgba(13,21,51,.75);
+  border:1px solid rgba(159,176,222,.32);
+  border-radius:18px 28px 10px 24px;
+  transition:transform .42s var(--bounce),border-color .2s,filter .2s;
 }
-.btn:hover{transform:translateY(-2px);border-color:var(--glow)}
-.btn:active{transform:scale(.96)}
-.btn.primary{
+.btn:hover{transform:translateY(-3px) rotate(1deg);border-color:var(--glow)}
+.btn.main{
   background:linear-gradient(135deg,var(--glow),var(--ice));
-  color:var(--ink);border-color:transparent;
+  color:var(--ink);border:0;
+  border-radius:26px 12px 24px 16px;
 }
-.btn.primary:hover{filter:brightness(1.06)}
+.btn.main:hover{filter:brightness(1.06)}
 
-.status-note{
-  margin-top:1rem;
-  min-height:1.2rem;
-  font-family:var(--mono);
-  font-size:.78rem;
-  color:var(--ice);
+.note{
+  margin-top:.9rem;min-height:1.25rem;
+  font-family:var(--mono);font-size:.78rem;color:var(--ice);
 }
 
-.foot{
-  margin-top:1.75rem;
-  padding-top:1.05rem;
-  border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;
+.corner-meta{
+  position:fixed;left:clamp(1.25rem,4vw,3rem);bottom:1.35rem;
+  display:flex;gap:1.4rem;flex-wrap:wrap;
   font-family:var(--mono);font-size:.74rem;color:var(--muted);
+  transform:rotate(-2deg);
 }
 
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
 
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;align-content:center;padding-bottom:4.5rem}
+  .avatar-cluster{grid-column:1;order:-1;width:min(68vw,270px)}
+  .copy{grid-column:1;grid-row:auto;transform:none}
+}
 @media (prefers-reduced-motion:reduce){
-  .meteor,.tsuki-avatar-box::after,.coming-pill::before,.coming-dot,.card{animation:none}
-  .stars,.card{transform:none}
+  .bg-chaos,.starfield,.shape,.avatar-cluster,.copy{transform:none}
+  .meteor,.shape-ring,.avatar-blob,.coming-btn::before,.pulse{animation:none}
 }
 </style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <div class="meteor" style="--left:78%;--dur:5.6s;--delay:0s" aria-hidden="true"></div>
-  <div class="meteor" style="--left:54%;--dur:7.1s;--delay:2.5s" aria-hidden="true"></div>
-  <div class="meteor" style="--left:92%;--dur:6.3s;--delay:4.2s" aria-hidden="true"></div>
+  <div class="bg-chaos" id="bg" aria-hidden="true"></div>
+  <div class="starfield" id="stars" aria-hidden="true"></div>
+  <div class="meteor" style="--l:76%;--d:5.8s;--t:0s" aria-hidden="true"></div>
+  <div class="meteor" style="--l:48%;--d:7.2s;--t:2.4s" aria-hidden="true"></div>
+  <div class="meteor" style="--l:94%;--d:6.4s;--t:4.5s" aria-hidden="true"></div>
 
-  <main class="card" id="card">
-    <div class="tsuki-avatar-box">
-      <img
-        class="tsuki-avatar-img"
-        src="./tsuki%20img.png"
-        alt="Tsuki avatar"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
-      >
-      <div class="tsuki-avatar-fallback" aria-hidden="true">月</div>
-    </div>
+  <div class="shape shape-ring" aria-hidden="true"></div>
+  <div class="shape shape-shard" aria-hidden="true"></div>
+  <div class="shape shape-diamond" aria-hidden="true"></div>
+  <div class="shape shape-px" aria-hidden="true"></div>
 
-    <button type="button" class="coming-pill" id="coming-btn" aria-live="polite">
-      <span class="coming-dot" aria-hidden="true"></span>
-      <span>Próximamente</span>
-    </button>
+  <main class="stage">
+    <section class="copy">
+      <button type="button" class="coming-btn" id="coming-btn" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Próximamente</span>
+      </button>
 
-    <h1>Tsuki</h1>
-    <p class="sub">
-      La nueva web y el panel de <strong>Tsuki</strong> en <strong>tsuki.lat</strong> están en camino.
-      Mientras tanto, te esperamos en <strong>Tsuki Bot Social &amp; Chill</strong>.
-    </p>
+      <h1>Tsuki</h1>
+      <p class="lead">
+        Noche rota, comandos limpios y <strong>tsuki.lat</strong> en camino para
+        <strong>Tsuki Bot Social &amp; Chill</strong>.
+      </p>
 
-    <div class="actions">
-      <!-- Reemplaza # por tus enlaces reales -->
-      <a class="btn primary" href="#" target="_blank" rel="noopener">Comunidad Discord</a>
-      <a class="btn" href="#" target="_blank" rel="noopener">Invitar bot</a>
-    </div>
+      <div class="cta-row">
+        <!-- Reemplaza # por tus enlaces reales -->
+        <a class="btn main" href="#" target="_blank" rel="noopener">Unirme al server</a>
+        <a class="btn" href="#" target="_blank" rel="noopener">Invitar bot</a>
+      </div>
+      <p class="note" id="note" role="status"></p>
+    </section>
 
-    <p class="status-note" id="status-note" role="status"></p>
-
-    <div class="foot">
-      <span>tsuki.lat</span>
-      <span>© 2026 Tsuki</span>
+    <div class="avatar-cluster" id="avatar">
+      <div class="avatar-blob">
+        <img
+          src="./tsuki%20img.png"
+          alt="Avatar de Tsuki"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
+        >
+        <div class="avatar-fallback" aria-hidden="true">月</div>
+      </div>
+      <span class="arc-tag">tsuki.lat // v2</span>
     </div>
   </main>
 
+  <footer class="corner-meta">
+    <span>tsuki.lat</span>
+    <span>© 2026 Tsuki</span>
+  </footer>
+
   <script>
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stars = document.getElementById('stars');
-    const card = document.getElementById('card');
-    const comingBtn = document.getElementById('coming-btn');
-    const statusNote = document.getElementById('status-note');
+    const root = document.documentElement;
+    const btn = document.getElementById('coming-btn');
+    const note = document.getElementById('note');
 
     if (!reduced) {
       addEventListener('pointermove', e => {
-        const nx = e.clientX / innerWidth - 0.5;
-        const ny = e.clientY / innerHeight - 0.5;
-        stars.style.setProperty('--px', `${(-nx * 22).toFixed(1)}px`);
-        stars.style.setProperty('--py', `${(-ny * 22).toFixed(1)}px`);
-        card.style.setProperty('--rx', `${(-ny * 4).toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${(nx * 5).toFixed(2)}deg`);
+        const nx = (e.clientX / innerWidth - 0.5) * 2;
+        const ny = (e.clientY / innerHeight - 0.5) * 2;
+        root.style.setProperty('--mx', nx.toFixed(3));
+        root.style.setProperty('--my', ny.toFixed(3));
       }, { passive: true });
-
-      addEventListener('pointerleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
     }
 
-    comingBtn.addEventListener('click', () => {
-      statusNote.textContent = 'En desarrollo · novedades en tsuki.lat';
+    const msgs = [
+      'En horno · no hay dashboard aún',
+      'Probando módulos en Tsuki Bot Social & Chill',
+      'tsuki.lat despierta pronto'
+    ];
+    let i = 0;
+    btn.addEventListener('click', () => {
+      note.textContent = msgs[i % msgs.length];
+      i += 1;
     });
   </script>
 </body>
