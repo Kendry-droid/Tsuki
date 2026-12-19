@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tsuki — Bot de Discord para comunidades sociales</title>
-<meta name="description" content="Tsuki en tsuki.lat: moderación discreta, utilidades, vida social y juegos para servidores de Discord.">
+<title>Tsuki — Bot de Discord · tsuki.lat</title>
+<meta name="description" content="Tsuki en tsuki.lat: bot de Discord con estética anime nocturna, moderación discreta, utilidades y comunidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --bg:#090b10;
-  --surface:#10141d;
-  --surface-2:#161b27;
-  --text:#eceae4;
-  --muted:#9da3b2;
-  --line:#222838;
-  --accent:#e5c07b;
-  --accent-ink:#141006;
-  --font-display:'Fraunces',Georgia,serif;
-  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --bg:#0b0d17;
+  --surface:#121626;
+  --surface-2:#191f36;
+  --text:#f7f5ff;
+  --muted:#b3b8d4;
+  --line:#272f4d;
+  --sakura:#ff8fb1;
+  --moon:#a5b4fc;
+  --mint:#6ee7b7;
+  --ink:#140d1b;
+  --font-display:'Fredoka',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
   --ease-out:cubic-bezier(.16,1,.3,1);
-  --ease-spring:cubic-bezier(.22,1.35,.36,1);
+  --ease-spring:cubic-bezier(.22,1.38,.36,1);
   --gutter:clamp(1.15rem,4vw,3.5rem);
-  --max:1280px;
+  --max:1260px;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0}
@@ -40,16 +42,23 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 code{font-family:var(--font-mono);font-size:.84em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--sakura);outline-offset:3px;border-radius:6px}
+::selection{background:var(--sakura);color:var(--ink)}
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:-.025em;line-height:1.03}
 
-/* Barra superior de progreso editorial */
+/* Cielo ambiental */
+.sky-glow{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(48rem 30rem at 82% 16%,color-mix(in srgb,var(--sakura) 18%,transparent),transparent 70%),
+    radial-gradient(42rem 28rem at 15% 78%,color-mix(in srgb,var(--moon) 16%,transparent),transparent 70%),
+    radial-gradient(26rem 20rem at 55% 45%,color-mix(in srgb,var(--mint) 8%,transparent),transparent 72%);
+  transform:translate3d(0,calc(var(--p,0) * -40px),0);
+}
 .progress{
-  position:fixed;inset:0 0 auto 0;height:2px;z-index:60;
-  background:linear-gradient(90deg,var(--accent),#f5dfb0);
+  position:fixed;inset:0 0 auto 0;height:3px;z-index:60;
+  background:linear-gradient(90deg,var(--moon),var(--sakura),var(--mint));
   transform-origin:0 50%;transform:scaleX(var(--p,0));
   pointer-events:none;
 }
@@ -58,283 +67,288 @@ h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:-.025em;
 header.top{
   position:sticky;top:0;z-index:40;
   backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+  background:color-mix(in srgb,var(--bg) 76%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);
 }
-header.top .wrap{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  min-height:4.25rem;
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.35rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.55rem;font-weight:600}
+.brand-dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--sakura),var(--moon));
+  box-shadow:0 0 14px color-mix(in srgb,var(--sakura) 75%,transparent);
 }
-.brand{
-  display:inline-flex;align-items:baseline;gap:.55rem;
-  font-family:var(--font-display);font-size:1.55rem;letter-spacing:-.02em;
-}
-.brand small{
-  font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:0;
-}
-.nav-desktop{display:flex;gap:1.75rem;font-size:.9rem}
+.brand small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);font-weight:400}
+
+.nav-desktop{display:flex;gap:1.65rem;font-size:.92rem}
 .nav-desktop a{color:var(--muted);position:relative;padding:.25rem 0;transition:color .25s}
 .nav-desktop a::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-out);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,var(--sakura),var(--moon));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out);
 }
 .nav-desktop a:hover,.nav-desktop a[aria-current="true"]{color:var(--text)}
-.nav-desktop a:hover::after,.nav-desktop a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+.nav-desktop a:hover::after,.nav-desktop a[aria-current="true"]::after{transform:scaleX(1)}
 
 .menu-btn{
   display:none;background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:.45rem .9rem;font-size:.85rem;cursor:pointer;
+  border-radius:999px;padding:.45rem .95rem;font-size:.86rem;cursor:pointer;
 }
-.drawer{
-  display:none;padding:0 var(--gutter) 1.25rem;border-bottom:1px solid var(--line);
-  background:var(--bg);
-}
-.drawer.open{display:grid;gap:.65rem}
-.drawer a{padding:.35rem 0;color:var(--muted);font-size:1rem}
-.drawer a:hover{color:var(--accent)}
+.drawer{display:none;padding:0 var(--gutter) 1.2rem;border-bottom:1px solid var(--line);background:var(--bg)}
+.drawer.open{display:grid;gap:.6rem}
+.drawer a{color:var(--muted);padding:.25rem 0}
+.drawer a:hover{color:var(--sakura)}
 
 /* Botones */
 .btn{
   display:inline-flex;align-items:center;gap:.55rem;
-  padding:.85rem 1.45rem;border-radius:999px;border:1px solid var(--line);
-  font-weight:500;font-size:.93rem;cursor:pointer;
+  padding:.88rem 1.5rem;border-radius:999px;font-weight:600;font-size:.94rem;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);
   transition:transform .45s var(--ease-spring),background .25s,border-color .25s,color .25s;
 }
-.btn:hover{transform:translateY(-2px);border-color:var(--text)}
+.btn:hover{transform:translateY(-2px);border-color:var(--moon)}
 .btn:active{transform:scale(.96);transition-duration:.08s}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.primary:hover{background:#f0d298;border-color:#f0d298}
-.text-link{
-  font-weight:500;font-size:.94rem;color:var(--text);
-  border-bottom:1px solid var(--line);padding-bottom:2px;
-  transition:color .25s,border-color .25s;
+.btn.sakura{
+  background:linear-gradient(135deg,var(--sakura),#ffb8d0);
+  color:var(--ink);border-color:transparent;
 }
-.text-link:hover{color:var(--accent);border-color:var(--accent)}
+.btn.sakura:hover{filter:brightness(1.05)}
+.ghost-link{font-weight:600;font-size:.93rem;color:var(--moon);padding:.35rem .1rem}
+.ghost-link:hover{color:var(--sakura)}
 
 /* Hero */
-.hero{padding:clamp(3rem,7vw,6.25rem) 0 clamp(4rem,8vw,6.5rem);position:relative}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(60% 45% at 78% 22%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),
-    linear-gradient(to right,transparent 0,transparent calc(50% - 1px),color-mix(in srgb,var(--line) 35%,transparent) 50%,transparent calc(50% + 1px));
-  opacity:.55;
-}
+.hero{padding:clamp(2.75rem,6.5vw,5.5rem) 0 clamp(3.5rem,7vw,5.75rem)}
 .hero-grid{
-  position:relative;
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);
-  gap:clamp(2rem,4vw,4rem);align-items:center;
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+  gap:clamp(2rem,4vw,3.5rem);align-items:center;
 }
-.eyebrow{
-  font-family:var(--font-mono);font-size:.78rem;color:var(--accent);
-  letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.1rem;
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem .85rem;border-radius:999px;
+  background:color-mix(in srgb,var(--sakura) 14%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--sakura) 38%,transparent);
+  color:#ffd4e3;font-family:var(--font-mono);font-size:.76rem;margin-bottom:1.15rem;
 }
-.hero h1{font-size:clamp(2.85rem,7.2vw,6.6rem)}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.lead{max-width:34rem;margin:1.75rem 0 2.1rem;color:var(--muted);font-size:1.08rem}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+.hero h1{
+  font-family:var(--font-display);font-weight:600;line-height:1.02;letter-spacing:-.02em;
+  font-size:clamp(2.8rem,6.6vw,5.6rem);
+}
+.grad-text{
+  background:linear-gradient(95deg,var(--sakura) 0%,#ffd7e6 45%,var(--moon) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{max-width:34rem;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
 
-.moon-stage{
-  position:relative;aspect-ratio:1;width:min(100%,360px);justify-self:center;
-  transform:translate3d(0,calc(var(--p,0) * -28px),0);
+/* Tarjeta Waifu / Mascota SVG */
+.waifu-card{
+  position:relative;border-radius:26px;padding:1.25rem;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface-2) 85%,transparent),color-mix(in srgb,var(--surface) 92%,transparent));
+  border:1px solid color-mix(in srgb,var(--sakura) 28%,var(--line));
+  transform:translate3d(0,calc(var(--p,0) * -22px),0);
+  transition:border-color .35s;
 }
-.moon-stage svg{width:100%;height:100%;display:block;overflow:visible}
-.orbit-ring{transform-origin:200px 200px;transform:rotate(calc(var(--p,0) * 140deg))}
-.moon-caption{
-  margin-top:.75rem;text-align:center;
-  font-family:var(--font-mono);font-size:.75rem;color:var(--muted);
+.waifu-card:hover{border-color:color-mix(in srgb,var(--sakura) 65%,transparent)}
+.waifu-stage{position:relative;aspect-ratio:4/4.3;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#292652,#0d1020 75%)}
+.waifu-stage svg{width:100%;height:100%;display:block}
+.float-slow{animation:floatY 5.5s ease-in-out infinite;transform-origin:center}
+.twinkle{animation:twinkle 2.8s ease-in-out infinite}
+.twinkle.d2{animation-delay:.9s}
+.twinkle.d3{animation-delay:1.7s}
+.waifu-bar{
+  margin-top:.85rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;
+  font-family:var(--font-mono);font-size:.76rem;color:var(--muted);
 }
+.mood-btn{
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .75rem;font-size:.74rem;color:var(--mint);cursor:pointer;
+  transition:transform .35s var(--ease-spring),border-color .25s;
+}
+.mood-btn:hover{transform:scale(1.04);border-color:var(--mint)}
 
-.meta-strip{
-  position:relative;margin-top:clamp(3rem,6vw,4.5rem);padding-top:1.25rem;
+.strip{
+  margin-top:clamp(2.75rem,5vw,4rem);padding-top:1.25rem;
   border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
 }
-.meta-strip dt{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
-.meta-strip dd{margin-top:.2rem;font-size:.95rem}
+.strip dt{font-family:var(--font-mono);font-size:.74rem;color:var(--moon)}
+.strip dd{margin-top:.2rem;font-size:.95rem}
 
-/* Reveal limpio (sin clip-path que trabe el layout) */
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease-out),transform .85s var(--ease-out);transition-delay:var(--d,0ms)}
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
 
 /* Secciones */
-section{padding:clamp(4.25rem,8vw,7rem) 0}
-.sec-head{
-  display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem 2.5rem;
-  align-items:baseline;margin-bottom:clamp(2.25rem,4.5vw,3.75rem);
-}
-.sec-head .kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--accent)}
-.sec-head h2{font-size:clamp(2rem,4.4vw,3.75rem);max-width:18ch}
+section{padding:clamp(4rem,7.5vw,6.25rem) 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.4rem}
+.kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--sakura);display:block;margin-bottom:.4rem}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.06}
 
-/* Manifiesto */
-.band{background:var(--surface);border-block:1px solid var(--line)}
-.manifest-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.5rem 3.5rem;align-items:end}
-.manifest-quote{font-family:var(--font-display);font-size:clamp(1.55rem,2.9vw,2.55rem);line-height:1.22;font-weight:300}
-.manifest-quote span{color:var(--accent);font-style:italic}
-.pillars{display:grid;gap:1.5rem}
-.pillar{border-left:1px solid var(--line);padding-left:1.1rem}
-.pillar h3{font-family:var(--font-body);font-size:.98rem;font-weight:600;letter-spacing:0;margin-bottom:.25rem}
-.pillar p{color:var(--muted);font-size:.94rem}
+/* Tarjetas con spotlight reactivo */
+.spot{
+  position:relative;border-radius:20px;background:var(--surface);border:1px solid var(--line);
+  padding:1.5rem;overflow:hidden;
+}
+.spot::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sakura) 18%,transparent),transparent 70%);
+  opacity:0;transition:opacity .35s;
+}
+.spot:hover::before{opacity:1}
+
+.manifest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.manifest-grid h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:.45rem;color:#ffe4ee}
+.manifest-grid p{color:var(--muted);font-size:.95rem}
+.tag-pill{
+  display:inline-block;font-family:var(--font-mono);font-size:.72rem;
+  padding:.2rem .55rem;border-radius:999px;margin-bottom:.85rem;
+  background:color-mix(in srgb,var(--moon) 16%,transparent);color:var(--moon);
+}
 
 /* Catálogo */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
 .chip{
-  background:transparent;border:1px solid var(--line);border-radius:999px;
-  padding:.48rem 1rem;font-size:.88rem;color:var(--muted);cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.5rem 1.05rem;font-size:.88rem;color:var(--muted);cursor:pointer;
   transition:transform .4s var(--ease-spring),background .25s,color .25s,border-color .25s;
 }
-.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip:hover{color:var(--text);border-color:var(--sakura)}
 .chip:active{transform:scale(.94)}
-.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:500}
-
-.catalog-list{border-top:1px solid var(--line)}
-.cmd-row{
-  display:grid;
-  grid-template-columns:12rem minmax(0,1.25fr) minmax(0,.95fr);
-  grid-template-areas:
-    "name desc syntax"
-    "tag  note syntax";
-  gap:.35rem 2rem;
-  padding:1.35rem 0;
-  border-bottom:1px solid var(--line);
-  align-items:start;
-  transition:opacity .25s var(--ease-out);
+.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--sakura),var(--moon));
+  color:var(--ink);border-color:transparent;font-weight:700;
 }
-.cmd-row[hidden]{display:none}
-.cmd-name{grid-area:name;font-size:1.45rem}
-.cmd-tag{grid-area:tag;font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
-.cmd-desc{grid-area:desc;color:var(--muted);font-size:.96rem}
-.cmd-note{grid-area:note;font-size:.84rem;color:color-mix(in srgb,var(--text) 72%,transparent)}
-.cmd-syntax{grid-area:syntax;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:flex-start}
 
+.cmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.cmd-card[hidden]{display:none}
+.cmd-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem}
+.cmd-top h3{font-family:var(--font-display);font-size:1.35rem}
+.badge-cat{
+  font-family:var(--font-mono);font-size:.72rem;padding:.2rem .6rem;border-radius:999px;
+  background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint);
+}
+.cmd-card p{color:var(--muted);font-size:.94rem;margin-bottom:.95rem}
+.syn-list{display:flex;flex-wrap:wrap;gap:.45rem}
 .copy-cmd{
-  display:inline-flex;align-items:center;gap:.45rem;
-  background:var(--surface);border:1px solid var(--line);border-radius:6px;
-  padding:.35rem .65rem;color:var(--accent);font-family:var(--font-mono);font-size:.8rem;
-  cursor:pointer;transition:border-color .2s,background .2s,transform .35s var(--ease-spring);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:.42rem .72rem;font-family:var(--font-mono);font-size:.79rem;color:#ffd2e2;
+  cursor:pointer;transition:transform .35s var(--ease-spring),border-color .2s,color .2s;
 }
-.copy-cmd:hover{border-color:var(--accent);background:var(--surface-2);transform:translateY(-1px)}
-.copy-cmd.copied{border-color:#98c379;color:#b7e49b}
+.copy-cmd:hover{border-color:var(--sakura);transform:translateY(-1px)}
+.copy-cmd.copied{border-color:var(--mint);color:var(--mint)}
 
-/* Flujo */
-.flow-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2.5rem 3.5rem;align-items:start}
-.thread{
-  background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;
-}
-.thread-head{
-  padding:.75rem 1.15rem;border-bottom:1px solid var(--line);
-  font-family:var(--font-mono);font-size:.78rem;color:var(--muted);
+/* Canal de ejemplo */
+.flow-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.5rem 2.5rem;align-items:start}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.chat-head{
+  padding:.85rem 1.2rem;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.8rem;color:var(--muted);
   display:flex;justify-content:space-between;
 }
-.msg{
-  display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.9rem;
-  padding:1.15rem;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);
+.msg{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.9rem;padding:1.15rem 1.2rem}
+.msg + .msg{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.ava{
+  width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;background:var(--surface-2);border:1px solid var(--line);
 }
-.msg:last-child{border-bottom:0}
-.avatar{
-  width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;
-  background:var(--surface-2);font-weight:600;font-size:.9rem;
+.ava.tsuki{
+  background:linear-gradient(135deg,var(--sakura),var(--moon));
+  color:var(--ink);border:0;font-family:var(--font-display);font-size:1.25rem;
 }
-.avatar.bot{background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-size:1.2rem}
-.who{font-weight:600;font-size:.93rem}
-.who time{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.45rem}
-.badge{
-  font-family:var(--font-mono);font-size:.65rem;background:var(--accent);color:var(--accent-ink);
-  padding:.05rem .35rem;border-radius:3px;margin-left:.35rem;vertical-align:1px;
+.who{font-weight:600;font-size:.94rem}
+.who time{font-weight:400;color:var(--muted);font-size:.76rem;margin-left:.4rem}
+.bot-tag{
+  font-family:var(--font-mono);font-size:.64rem;background:var(--moon);color:var(--ink);
+  padding:.08rem .38rem;border-radius:5px;margin-left:.35rem;font-weight:600;
 }
-.msg-cmd{font-family:var(--font-mono);font-size:.88rem;color:var(--accent);margin-top:.2rem}
-.embed{
-  margin-top:.55rem;border-left:3px solid var(--accent);background:var(--surface);
-  padding:.75rem .95rem;border-radius:0 6px 6px 0;font-size:.92rem;color:var(--text);
+.cmd-line{font-family:var(--font-mono);font-size:.88rem;color:var(--sakura);margin-top:.25rem}
+.card-reply{
+  margin-top:.6rem;padding:.8rem 1rem;border-radius:12px;
+  background:var(--bg);border-left:3px solid var(--sakura);font-size:.93rem;
 }
 
-.steps{list-style:none;counter-reset:step;display:grid;gap:1.5rem}
-.steps li{counter-increment:step;padding-left:2.6rem;position:relative;color:var(--muted)}
-.steps li::before{
-  content:counter(step,decimal-leading-zero);
-  position:absolute;left:0;top:.1rem;font-family:var(--font-mono);font-size:.78rem;color:var(--accent);
+.steps{list-style:none;counter-reset:st;display:grid;gap:1.2rem}
+.steps li{
+  counter-increment:st;padding:1.1rem 1.25rem 1.1rem 3.4rem;position:relative;
+  border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--muted);
 }
-.steps strong{display:block;color:var(--text);font-weight:600;margin-bottom:.15rem}
+.steps li::before{
+  content:counter(st);position:absolute;left:1.05rem;top:1.1rem;
+  width:1.65rem;height:1.65rem;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--sakura) 18%,transparent);color:var(--sakura);
+  font-family:var(--font-mono);font-size:.8rem;font-weight:600;
+}
+.steps strong{display:block;color:var(--text);margin-bottom:.15rem}
 
 /* FAQ + Notas */
-.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 4rem}
-.dual h2{font-size:clamp(1.85rem,3.2vw,2.75rem);margin-bottom:1.5rem}
-.faq-item{border-top:1px solid var(--line)}
-.faq-item:last-child{border-bottom:1px solid var(--line)}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
+.dual h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:1.15rem}
+.faq-item{border-bottom:1px solid var(--line)}
 .faq-trigger{
   width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  background:none;border:0;padding:1.15rem 0;text-align:left;font-weight:500;cursor:pointer;
+  background:none;border:0;padding:1.05rem 0;text-align:left;font-weight:600;cursor:pointer;
 }
-.faq-trigger span{transition:transform .45s var(--ease-spring);color:var(--accent);font-family:var(--font-mono)}
+.faq-trigger span{color:var(--sakura);font-family:var(--font-mono);transition:transform .4s var(--ease-spring)}
 .faq-trigger[aria-expanded="true"] span{transform:rotate(45deg)}
-.faq-panel{
-  display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-out);
-}
+.faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease-out)}
 .faq-panel>div{overflow:hidden}
-.faq-panel p{padding-bottom:1.15rem;color:var(--muted);font-size:.95rem}
+.faq-panel p{padding-bottom:1.05rem;color:var(--muted);font-size:.94rem}
 .faq-trigger[aria-expanded="true"] + .faq-panel{grid-template-rows:1fr}
 
-.changelog{display:grid;gap:1.5rem;border-left:1px solid var(--line);padding-left:1.35rem}
-.release{position:relative}
-.release::before{
-  content:"";position:absolute;left:-1.62rem;top:.45rem;
-  width:8px;height:8px;border-radius:50%;background:var(--accent);
-}
-.release-meta{display:flex;gap:.75rem;align-items:baseline;font-family:var(--font-mono);font-size:.82rem}
-.release-meta strong{color:var(--accent);font-weight:500}
-.release-meta time{color:var(--muted)}
-.release ul{margin-top:.45rem;padding-left:1.1rem;color:var(--muted);font-size:.94rem}
+.log-card{display:grid;gap:1rem}
+.rel{padding:1.1rem 1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.rel-head{display:flex;gap:.65rem;align-items:baseline;font-family:var(--font-mono);font-size:.82rem}
+.rel-head strong{color:var(--sakura)}
+.rel-head time{color:var(--muted)}
+.rel ul{margin-top:.5rem;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
 
 /* Footer */
-footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:2rem;align-items:end}
-.foot-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,4.2rem);line-height:1}
-.foot-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.foot-cols h3{font-family:var(--font-mono);font-size:.76rem;color:var(--muted);margin-bottom:.65rem;letter-spacing:.04em}
-.foot-cols a{display:block;padding:.25rem 0;color:var(--text);font-size:.93rem}
-.foot-cols a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:3rem 0 2.3rem}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:end}
+.foot-brand{font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:600}
+.foot-links{display:flex;flex-wrap:wrap;gap:1.35rem;font-size:.93rem}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--sakura)}
 .foot-base{
-  margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);
+  margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;
   font-size:.82rem;color:var(--muted);
 }
 
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
 @media (max-width:920px){
-  .hero-grid,.manifest-grid,.flow-grid,.dual,.foot-grid,.sec-head{grid-template-columns:1fr}
-  .meta-strip{grid-template-columns:1fr}
+  .hero-grid,.manifest-grid,.cmd-grid,.flow-grid,.dual{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
   .nav-desktop{display:none}
   .menu-btn{display:inline-flex;align-items:center;gap:.4rem}
-  .cmd-row{
-    grid-template-columns:1fr;
-    grid-template-areas:"name" "tag" "desc" "note" "syntax";
-  }
 }
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .progress,.moon-stage{transform:none}
-  .orbit-ring{transform:none}
+  .sky-glow,.progress,.waifu-card{transform:none}
+  .float-slow,.twinkle{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
+<div class="sky-glow" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Tsuki <small>tsuki.lat</small></a>
-    <nav class="nav-desktop" aria-label="Navegación principal">
-      <a href="#manifiesto">Manifiesto</a>
-      <a href="#catalogo">Catálogo</a>
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Tsuki <small>tsuki.lat</small></a>
+    <nav class="nav-desktop" aria-label="Navegación">
+      <a href="#manifiesto">Vibra</a>
+      <a href="#catalogo">Comandos</a>
       <a href="#flujo">En canal</a>
       <a href="#notas">FAQ y notas</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menú</button>
   </div>
   <div class="drawer" id="drawer">
-    <a href="#manifiesto">Manifiesto</a>
-    <a href="#catalogo">Catálogo</a>
+    <a href="#manifiesto">Vibra</a>
+    <a href="#catalogo">Comandos</a>
     <a href="#flujo">En canal</a>
     <a href="#notas">FAQ y notas</a>
   </div>
@@ -345,78 +359,125 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow reveal">Archivo informativo · Sin panel ni telemetría</p>
-          <h1 class="reveal" style="--d:70ms">Un bot para servidores que <em>no duermen</em>.</h1>
+          <p class="pill reveal">月 · Bot informativo · Sin dashboard</p>
+          <h1 class="reveal" style="--d:70ms">La guardiana nocturna de <span class="grad-text">tu servidor</span>.</h1>
           <p class="lead reveal" style="--d:140ms">
-            Tsuki reúne moderación discreta, recordatorios, perfiles sociales y juegos ligeros para
-            <strong>Tsuki Bot Social &amp; Chill</strong> y comunidades en español.
+            Tsuki acompaña a <strong>Tsuki Bot Social &amp; Chill</strong> y comunidades en español con estética anime,
+            moderación limpia, recordatorios y juegos cortos — todo desde el chat.
           </p>
           <div class="actions reveal" style="--d:210ms">
-            <a class="btn primary" href="#catalogo" data-invite>Invitar a Tsuki</a>
-            <a class="text-link" href="#catalogo">Explorar comandos</a>
-            <a class="text-link" href="#notas" data-community>Comunidad</a>
+            <a class="btn sakura" href="#catalogo" data-invite>Invitar a Tsuki</a>
+            <a class="ghost-link" href="#catalogo">Ver comandos →</a>
+            <a class="ghost-link" href="#notas" data-community>Servidor social</a>
           </div>
         </div>
 
-        <div class="moon-stage reveal" style="--d:160ms">
-          <svg viewBox="0 0 400 400" role="img" aria-label="Diagrama lunar que cambia de fase al avanzar el scroll">
-            <defs>
-              <mask id="moon-phase">
-                <rect width="400" height="400" fill="#000"/>
-                <circle cx="200" cy="200" r="96" fill="#fff"/>
-                <circle id="moon-cut" cx="255" cy="200" r="88" fill="#000"/>
-              </mask>
-            </defs>
-            <g fill="none" stroke="#222838">
-              <circle cx="200" cy="200" r="190"/>
-              <circle cx="200" cy="200" r="144"/>
-              <circle cx="200" cy="200" r="96"/>
-              <line x1="16" y1="200" x2="384" y2="200"/>
-              <line x1="200" y1="16" x2="200" y2="384"/>
-            </g>
-            <circle cx="200" cy="200" r="96" fill="#10141d"/>
-            <rect width="400" height="400" fill="#e5c07b" mask="url(#moon-phase)"/>
-            <g class="orbit-ring">
-              <circle cx="200" cy="56" r="5.5" fill="#eceae4"/>
-            </g>
-          </svg>
-          <p class="moon-caption" id="moon-label">Fase: creciente · 0%</p>
-        </div>
+        <aside class="waifu-card reveal" style="--d:160ms" aria-label="Ilustración de Tsuki">
+          <div class="waifu-stage">
+            <svg viewBox="0 0 360 390" role="img" aria-label="Mascota estilo anime de Tsuki bajo una luna rosada">
+              <defs>
+                <radialGradient id="halo" cx="50%" cy="38%" r="48%">
+                  <stop offset="0%" stop-color="#ff8fb1" stop-opacity=".42"/>
+                  <stop offset="60%" stop-color="#a5b4fc" stop-opacity=".14"/>
+                  <stop offset="100%" stop-color="#0d1020" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c4b5fd"/>
+                  <stop offset="55%" stop-color="#ff8fb1"/>
+                  <stop offset="100%" stop-color="#6d5dfc"/>
+                </linearGradient>
+                <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffd1e2"/>
+                  <stop offset="100%" stop-color="#6ee7b7"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="180" cy="175" r="145" fill="url(#halo)"/>
+              <circle cx="180" cy="150" r="84" fill="none" stroke="#ff8fb1" stroke-opacity=".35" stroke-dasharray="5 8"/>
+
+              <!-- Estrellas -->
+              <path class="twinkle" d="M62 72l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#ffd6e6"/>
+              <path class="twinkle d2" d="M304 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#a5b4fc"/>
+              <path class="twinkle d3" d="M286 278l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#6ee7b7"/>
+
+              <g class="float-slow">
+                <!-- Coletas -->
+                <path d="M104 128c-42 18-56 76-36 138 14-24 22-35 34-40-8 25-6 52 6 70 16-32 16-86 10-138z" fill="url(#hair)"/>
+                <path d="M256 128c42 18 56 76 36 138-14-24-22-35-34-40 8 25 6 52-6 70-16-32-16-86-10-138z" fill="url(#hair)"/>
+
+                <!-- Hombros / uniforme -->
+                <path d="M98 352c8-56 38-86 82-86s74 30 82 86z" fill="#1d2340" stroke="#a5b4fc" stroke-opacity=".4"/>
+                <path d="M142 269l38 42 38-42-14 28h-48z" fill="#fff5fa"/>
+                <path d="M167 302h26l8 36-21 15-21-15z" fill="#ff8fb1"/>
+
+                <!-- Cabeza -->
+                <ellipse cx="180" cy="176" rx="64" ry="69" fill="#ffe8e2"/>
+
+                <!-- Mejillas -->
+                <ellipse cx="138" cy="196" rx="13" ry="6.5" fill="#ff8fb1" opacity=".45"/>
+                <ellipse cx="222" cy="196" rx="13" ry="6.5" fill="#ff8fb1" opacity=".45"/>
+
+                <!-- Ojos -->
+                <g id="eyes">
+                  <ellipse cx="149" cy="180" rx="10" ry="13" fill="#231942"/>
+                  <circle cx="145" cy="175" r="4" fill="#fff"/>
+                  <circle cx="153" cy="185" r="2" fill="#ff8fb1"/>
+                  <ellipse cx="211" cy="180" rx="10" ry="13" fill="#231942"/>
+                  <circle cx="207" cy="175" r="4" fill="#fff"/>
+                  <circle cx="215" cy="185" r="2" fill="#ff8fb1"/>
+                </g>
+
+                <!-- Boca (cambia con el botón de humor) -->
+                <path id="mouth" d="M169 208q11 11 22 0" fill="none" stroke="#b84a72" stroke-width="3.2" stroke-linecap="round"/>
+
+                <!-- Flequillo -->
+                <path d="M114 176c2-58 30-90 66-90s64 32 66 90c-12-26-24-40-34-46-6 24-16 40-26 48-4-20-8-32-12-38-10 22-22 36-36 46-6-18-10-28-14-34-10 12-20 24-30 34z" fill="url(#hair)"/>
+
+                <!-- Lazo lunar -->
+                <path d="M180 100l-28-16 6 24 22-6 22 6 6-24z" fill="url(#ribbon)"/>
+                <circle cx="180" cy="100" r="8" fill="#fef08a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="waifu-bar">
+            <span>Tsuki-chan · modo noche</span>
+            <button class="mood-btn" type="button" id="mood-btn">Cambiar gesto</button>
+          </div>
+        </aside>
       </div>
 
-      <dl class="meta-strip">
+      <dl class="strip">
         <div><dt>Dominio</dt><dd>tsuki.lat</dd></div>
-        <div><dt>Servidor base</dt><dd>Tsuki Bot Social &amp; Chill</dd></div>
-        <div><dt>Enfoque</dt><dd>Comandos directos en español</dd></div>
+        <div><dt>Comunidad</dt><dd>Tsuki Bot Social &amp; Chill</dd></div>
+        <div><dt>Formato</dt><dd>Guía informativa · 0% panel</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="band" id="manifiesto">
+  <section id="manifiesto">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker reveal">01 / Manifiesto</span>
-        <h2 class="reveal">Menos bots encendidos, más conversación.</h2>
+        <div>
+          <span class="kicker">01 / Identidad</span>
+          <h2>Personaje con utilidad real</h2>
+        </div>
       </div>
       <div class="manifest-grid">
-        <p class="manifest-quote reveal">
-          Un servidor no necesita cinco paneles ni alertas constantes: necesita <span>presencia medida</span>,
-          historial claro cuando toca moderar y herramientas que no interrumpen el hilo.
-        </p>
-        <div class="pillars">
-          <div class="pillar reveal" style="--d:60ms">
-            <h3>Social antes que farmeo</h3>
-            <p>Tarjetas de perfil, cumpleaños y dinámicas cortas para romper el hielo.</p>
-          </div>
-          <div class="pillar reveal" style="--d:120ms">
-            <h3>Moderación limpia</h3>
-            <p>Sanciones temporales y avisos registrados sin espectáculos públicos.</p>
-          </div>
-          <div class="pillar reveal" style="--d:180ms">
-            <h3>Sintaxis predecible</h3>
-            <p>Argumentos cortos pensados para autocompletado en móvil y escritorio.</p>
-          </div>
-        </div>
+        <article class="spot reveal">
+          <span class="tag-pill">Social &amp; Chill</span>
+          <h3>Ambiente que engancha</h3>
+          <p>Perfiles, cumpleaños y dinámicas ligeras para que el chat no se sienta frío ni corporativo.</p>
+        </article>
+        <article class="spot reveal" style="--d:70ms">
+          <span class="tag-pill">Moderación</span>
+          <h3>Orden sin drama</h3>
+          <p>Aislamientos temporales, avisos y registros discretos cuando alguien cruza la línea.</p>
+        </article>
+        <article class="spot reveal" style="--d:140ms">
+          <span class="tag-pill">Utilidades</span>
+          <h3>Comandos al grano</h3>
+          <p>Recordatorios, zonas horarias y encuestas rápidas sin depender de un dashboard externo.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -424,98 +485,68 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   <section id="catalogo">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker reveal">02 / Catálogo</span>
-        <h2 class="reveal">Cuatro módulos, clic para copiar.</h2>
+        <div>
+          <span class="kicker">02 / Catálogo</span>
+          <h2>Comandos listos para copiar</h2>
+        </div>
       </div>
 
-      <div class="filters" role="group" aria-label="Filtrar comandos por categoría">
+      <div class="filters" role="group" aria-label="Filtrar comandos">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">Todo</button>
+        <button class="chip" type="button" data-filter="soc" aria-pressed="false">Social</button>
         <button class="chip" type="button" data-filter="mod" aria-pressed="false">Moderación</button>
         <button class="chip" type="button" data-filter="util" aria-pressed="false">Utilidades</button>
-        <button class="chip" type="button" data-filter="soc" aria-pressed="false">Comunidad</button>
-        <button class="chip" type="button" data-filter="fun" aria-pressed="false">Entretenimiento</button>
+        <button class="chip" type="button" data-filter="fun" aria-pressed="false">Juegos</button>
       </div>
 
-      <div class="catalog-list" id="catalog-list">
-        <article class="cmd-row" data-cat="mod">
-          <h3 class="cmd-name">Silenciar</h3>
-          <span class="cmd-tag">Moderación</span>
-          <p class="cmd-desc">Aplica aislamiento temporal con duración explícita y registro interno.</p>
-          <p class="cmd-note">Recomendado para cortes rápidos en canales activos.</p>
-          <div class="cmd-syntax">
-            <button class="copy-cmd" type="button" data-copy="/silenciar @usuario 30m">/silenciar @usuario 30m</button>
-            <button class="copy-cmd" type="button" data-copy="/silenciar quitar @usuario">/silenciar quitar @usuario</button>
-          </div>
-        </article>
-
-        <article class="cmd-row" data-cat="mod">
-          <h3 class="cmd-name">Advertencias</h3>
-          <span class="cmd-tag">Moderación</span>
-          <p class="cmd-desc">Guarda avisos por miembro para revisar contexto antes de escalar.</p>
-          <p class="cmd-note">Visible para roles con permiso de moderación.</p>
-          <div class="cmd-syntax">
-            <button class="copy-cmd" type="button" data-copy="/advertir @usuario motivo">/advertir @usuario motivo</button>
-            <button class="copy-cmd" type="button" data-copy="/historial @usuario">/historial @usuario</button>
-          </div>
-        </article>
-
-        <article class="cmd-row" data-cat="util">
-          <h3 class="cmd-name">Recordatorios</h3>
-          <span class="cmd-tag">Utilidades</span>
-          <p class="cmd-desc">Programa avisos en el canal o por DM con expresiones cotidianas.</p>
-          <p class="cmd-note">Ideal para partidas, entregas o directos.</p>
-          <div class="cmd-syntax">
-            <button class="copy-cmd" type="button" data-copy="/recordar 2h revisar deploy">/recordar 2h revisar deploy</button>
-          </div>
-        </article>
-
-        <article class="cmd-row" data-cat="util">
-          <h3 class="cmd-name">Zonas horarias</h3>
-          <span class="cmd-tag">Utilidades</span>
-          <p class="cmd-desc">Traduce una hora de referencia a la zona de cada integrante.</p>
-          <p class="cmd-note">Útil en comunidades repartidas por LATAM y Europa.</p>
-          <div class="cmd-syntax">
-            <button class="copy-cmd" type="button" data-copy="/hora 21:00 AST">/hora 21:00 AST</button>
-          </div>
-        </article>
-
-        <article class="cmd-row" data-cat="soc">
-          <h3 class="cmd-name">Perfiles</h3>
-          <span class="cmd-tag">Comunidad</span>
-          <p class="cmd-desc">Ficha sobria con pronombres, juegos habituales y fecha de ingreso.</p>
-          <p class="cmd-note">Sin barras de XP infladas ni marcos invasivos.</p>
-          <div class="cmd-syntax">
+      <div class="cmd-grid">
+        <article class="spot cmd-card" data-cat="soc">
+          <div class="cmd-top"><h3>Perfiles</h3><span class="badge-cat">Social</span></div>
+          <p>Ficha de miembro con pronombres, juegos y fecha de llegada.</p>
+          <div class="syn-list">
             <button class="copy-cmd" type="button" data-copy="/perfil">/perfil</button>
             <button class="copy-cmd" type="button" data-copy="/perfil editar">/perfil editar</button>
           </div>
         </article>
 
-        <article class="cmd-row" data-cat="soc">
-          <h3 class="cmd-name">Cumpleaños</h3>
-          <span class="cmd-tag">Comunidad</span>
-          <p class="cmd-desc">Publica felicitaciones en el canal designado y lista próximos días.</p>
-          <p class="cmd-note">Admite formato día/mes.</p>
-          <div class="cmd-syntax">
+        <article class="spot cmd-card" data-cat="soc">
+          <div class="cmd-top"><h3>Cumpleaños</h3><span class="badge-cat">Social</span></div>
+          <p>Avisa en el canal elegido el día exacto y consulta próximos.</p>
+          <div class="syn-list">
             <button class="copy-cmd" type="button" data-copy="/cumple 10/06">/cumple 10/06</button>
           </div>
         </article>
 
-        <article class="cmd-row" data-cat="fun">
-          <h3 class="cmd-name">Ruleta</h3>
-          <span class="cmd-tag">Entretenimiento</span>
-          <p class="cmd-desc">Resuelve empates entre opciones rápidas para voz o chat.</p>
-          <p class="cmd-note">Separa alternativas con coma.</p>
-          <div class="cmd-syntax">
-            <button class="copy-cmd" type="button" data-copy="/ruleta ranked, custom, chill">/ruleta ranked, custom, chill</button>
+        <article class="spot cmd-card" data-cat="mod">
+          <div class="cmd-top"><h3>Silenciar</h3><span class="badge-cat">Moderación</span></div>
+          <p>Pausa temporal con duración y registro para el equipo.</p>
+          <div class="syn-list">
+            <button class="copy-cmd" type="button" data-copy="/silenciar @usuario 30m">/silenciar @usuario 30m</button>
           </div>
         </article>
 
-        <article class="cmd-row" data-cat="fun">
-          <h3 class="cmd-name">Trivia</h3>
-          <span class="cmd-tag">Entretenimiento</span>
-          <p class="cmd-desc">Rondas cortas por temática con marcador acumulativo opcional.</p>
-          <p class="cmd-note">Pensada para pausas de 5 minutos.</p>
-          <div class="cmd-syntax">
+        <article class="spot cmd-card" data-cat="mod">
+          <div class="cmd-top"><h3>Advertencias</h3><span class="badge-cat">Moderación</span></div>
+          <p>Historial por persona para revisar contexto antes de sancionar.</p>
+          <div class="syn-list">
+            <button class="copy-cmd" type="button" data-copy="/advertir @usuario motivo">/advertir @usuario motivo</button>
+            <button class="copy-cmd" type="button" data-copy="/historial @usuario">/historial @usuario</button>
+          </div>
+        </article>
+
+        <article class="spot cmd-card" data-cat="util">
+          <div class="cmd-top"><h3>Recordatorios</h3><span class="badge-cat">Utilidades</span></div>
+          <p>Avisos por canal o DM para partidas, clases o directos.</p>
+          <div class="syn-list">
+            <button class="copy-cmd" type="button" data-copy="/recordar 1h clip del torneo">/recordar 1h clip del torneo</button>
+          </div>
+        </article>
+
+        <article class="spot cmd-card" data-cat="fun">
+          <div class="cmd-top"><h3>Ruleta &amp; Trivia</h3><span class="badge-cat">Juegos</span></div>
+          <p>Desempates rápidos y rondas cortas para levantar el ánimo.</p>
+          <div class="syn-list">
+            <button class="copy-cmd" type="button" data-copy="/ruleta anime, ranked, chill">/ruleta anime, ranked, chill</button>
             <button class="copy-cmd" type="button" data-copy="/trivia anime">/trivia anime</button>
           </div>
         </article>
@@ -523,35 +554,38 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
     </div>
   </section>
 
-  <section class="band" id="flujo">
+  <section id="flujo">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker reveal">03 / En canal</span>
-        <h2 class="reveal">Cómo responde sin robar cámara.</h2>
+        <div>
+          <span class="kicker">03 / En canal</span>
+          <h2>Así se siente en conversación</h2>
+        </div>
       </div>
+
       <div class="flow-grid">
-        <div class="thread reveal">
-          <div class="thread-head"><span># general-nocturno</span><span>ejemplo</span></div>
+        <div class="chat reveal">
+          <div class="chat-head"><span># madrugada-chill</span><span>ejemplo</span></div>
           <div class="msg">
-            <div class="avatar">J</div>
+            <div class="ava">K</div>
             <div>
-              <div class="who">Jean <time>22:10</time></div>
-              <div class="msg-cmd">/recordar 45m subir clip del torneo</div>
+              <div class="who">Ken <time>23:15</time></div>
+              <div class="cmd-line">/recordar 20m revisar el directo</div>
             </div>
           </div>
           <div class="msg">
-            <div class="avatar bot">月</div>
+            <div class="ava tsuki">月</div>
             <div>
-              <div class="who">Tsuki <span class="badge">BOT</span> <time>22:10</time></div>
-              <div class="embed">Aviso fijado para las <strong>22:55</strong>: subir clip del torneo.</div>
+              <div class="who">Tsuki <span class="bot-tag">APP</span> <time>23:15</time></div>
+              <div class="card-reply">Listo, Ken. Te llamo a las <strong>23:35</strong> por <em>revisar el directo</em>.</div>
             </div>
           </div>
         </div>
 
         <ol class="steps">
-          <li class="reveal"><strong>Invoca por slash</strong>El cliente valida los parámetros antes de enviar.</li>
-          <li class="reveal" style="--d:80ms"><strong>Confirma en una línea</strong>Sin bloques gigantes ni banners cruzados.</li>
-          <li class="reveal" style="--d:160ms"><strong>Entrega a tiempo</strong>Dispara el aviso exacto en el hilo correspondiente.</li>
+          <li class="reveal"><strong>Pides con slash</strong>Sin menús eternos ni redirecciones.</li>
+          <li class="reveal" style="--d:70ms"><strong>Respuesta corta</strong>Solo el dato útil para seguir el hilo.</li>
+          <li class="reveal" style="--d:140ms"><strong>Control por rol</strong>Cada servidor decide dónde vive cada módulo.</li>
         </ol>
       </div>
     </div>
@@ -560,31 +594,31 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   <section id="notas">
     <div class="wrap dual">
       <div>
-        <h2 class="reveal">Preguntas frecuentes</h2>
-        <div class="faq-item reveal">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Tiene panel web para configurar roles? <span>+</span></button>
-          <div class="faq-panel"><div><p>No. La configuración se mantiene en Discord mediante comandos y permisos nativos del servidor.</p></div></div>
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">¿Tiene dashboard web? <span>+</span></button>
+          <div class="faq-panel"><div><p>No. La idea es mantener todo simple y directo desde Discord.</p></div></div>
         </div>
-        <div class="faq-item reveal" style="--d:60ms">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Qué datos conserva Tsuki? <span>+</span></button>
-          <div class="faq-panel"><div><p>Únicamente los registros solicitados por el servidor: perfiles, cumpleaños, recordatorios pendientes e historial de moderación.</p></div></div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">¿Qué guarda en base de datos? <span>+</span></button>
+          <div class="faq-panel"><div><p>Solo perfiles, cumpleaños, recordatorios pendientes e historial de moderación.</p></div></div>
         </div>
-        <div class="faq-item reveal" style="--d:120ms">
-          <button class="faq-trigger" type="button" aria-expanded="false">¿Puedo apagar módulos que no uso? <span>+</span></button>
-          <div class="faq-panel"><div><p>Sí, cada bloque puede restringirse por canal o rol según las reglas de tu comunidad.</p></div></div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">¿Dónde pido soporte o ideas? <span>+</span></button>
+          <div class="faq-panel"><div><p>En Tsuki Bot Social &amp; Chill, donde se prueban cambios antes de sacar versión.</p></div></div>
         </div>
       </div>
 
       <div>
-        <h2 class="reveal">Notas de versión</h2>
-        <div class="changelog">
-          <article class="release reveal">
-            <div class="release-meta"><strong>v1.4</strong><time>Nov 2026</time></div>
-            <ul><li>Recordatorios con intervalos cortos y zona horaria explícita.</li><li>Canal independiente para avisos de cumpleaños.</li></ul>
+        <h2>Notas de versión</h2>
+        <div class="log-card">
+          <article class="rel reveal">
+            <div class="rel-head"><strong>v1.4</strong><time>Nov 2026</time></div>
+            <ul><li>Recordatorios con intervalos cortos y canal propio para cumpleaños.</li></ul>
           </article>
-          <article class="release reveal" style="--d:80ms">
-            <div class="release-meta"><strong>v1.3</strong><time>Sep 2026</time></div>
-            <ul><li>Historial de advertencias por usuario y categorías de trivia.</li></ul>
+          <article class="rel reveal" style="--d:70ms">
+            <div class="rel-head"><strong>v1.3</strong><time>Sep 2026</time></div>
+            <ul><li>Historial de advertencias y categorías de trivia.</li></ul>
           </article>
         </div>
       </div>
@@ -595,24 +629,17 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <p class="foot-title reveal">tsuki.lat</p>
-      <div class="foot-cols">
-        <div>
-          <h3>Proyecto</h3>
-          <a href="#manifiesto">Manifiesto</a>
-          <a href="#catalogo">Catálogo</a>
-          <a href="#notas">FAQ</a>
-        </div>
-        <div>
-          <h3>Enlaces</h3>
-          <a href="https://tsuki.lat" rel="noopener">tsuki.lat</a>
-          <a href="#" data-invite>Invitar bot</a>
-          <a href="#" data-community>Tsuki Bot Social &amp; Chill</a>
-        </div>
+      <p class="foot-brand">tsuki.lat</p>
+      <div class="foot-links">
+        <a href="#manifiesto">Vibra</a>
+        <a href="#catalogo">Comandos</a>
+        <a href="https://tsuki.lat" rel="noopener">tsuki.lat</a>
+        <a href="#" data-invite>Invitar</a>
+        <a href="#" data-community>Comunidad</a>
       </div>
     </div>
     <div class="foot-base">
-      <span>© 2026 Tsuki · Sitio informativo sin dashboard.</span>
+      <span>© 2026 Tsuki · Tsuki Bot Social &amp; Chill</span>
       <span>No afiliado a Discord Inc.</span>
     </div>
   </div>
@@ -621,33 +648,54 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 <script>
 (() => {
   const CONFIG = {
-    inviteUrl: '#catalogo',     // Reemplaza por tu URL OAuth2 de Discord
-    communityUrl: '#notas'     // Reemplaza por la invitación de Tsuki Bot Social & Chill
+    inviteUrl: '#catalogo',
+    communityUrl: '#notas'
   };
-
-  document.querySelectorAll('[data-invite]').forEach(a => {
-    if (CONFIG.inviteUrl.startsWith('http')) a.href = CONFIG.inviteUrl;
-  });
-  document.querySelectorAll('[data-community]').forEach(a => {
-    if (CONFIG.communityUrl.startsWith('http')) a.href = CONFIG.communityUrl;
-  });
+  document.querySelectorAll('[data-invite]').forEach(a => { if (CONFIG.inviteUrl.startsWith('http')) a.href = CONFIG.inviteUrl; });
+  document.querySelectorAll('[data-community]').forEach(a => { if (CONFIG.communityUrl.startsWith('http')) a.href = CONFIG.communityUrl; });
 
   // Menú móvil
-  const menuBtn = document.querySelector('.menu-btn');
+  const btnMenu = document.querySelector('.menu-btn');
   const drawer = document.getElementById('drawer');
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
+  if (btnMenu && drawer) {
+    btnMenu.addEventListener('click', () => {
+      const open = btnMenu.getAttribute('aria-expanded') === 'true';
+      btnMenu.setAttribute('aria-expanded', String(!open));
       drawer.classList.toggle('open', !open);
     });
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menuBtn.setAttribute('aria-expanded', 'false');
+      btnMenu.setAttribute('aria-expanded', 'false');
       drawer.classList.remove('open');
     }));
   }
 
-  // Revelación al scroll
+  // Spotlight en tarjetas
+  document.querySelectorAll('.spot').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Cambio de gesto de la mascota
+  const moods = [
+    { label: 'Cambiar gesto', d: 'M169 208q11 11 22 0' },
+    { label: 'Modo gatito', d: 'M166 208q5.5 7 11 0q5.5 7 11 0' },
+    { label: 'Sorpresa', d: 'M174 208a6 7 0 1 0 12 0a6 7 0 1 0-12 0' }
+  ];
+  let moodIdx = 0;
+  const moodBtn = document.getElementById('mood-btn');
+  const mouth = document.getElementById('mouth');
+  if (moodBtn && mouth) {
+    moodBtn.addEventListener('click', () => {
+      moodIdx = (moodIdx + 1) % moods.length;
+      mouth.setAttribute('d', moods[moodIdx].d);
+      moodBtn.textContent = moods[moodIdx].label;
+    });
+  }
+
+  // Revelación
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = [...document.querySelectorAll('.reveal')];
   if (reduced || !('IntersectionObserver' in window)) {
@@ -659,19 +707,17 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
         entry.target.classList.add('is-in');
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.12 });
     reveals.forEach(el => io.observe(el));
   }
 
-  // Filtros del catálogo (sin delays residuales)
+  // Filtros
   const chips = [...document.querySelectorAll('.chip')];
-  const rows = [...document.querySelectorAll('.cmd-row')];
+  const cards = [...document.querySelectorAll('.cmd-card')];
   chips.forEach(chip => chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
+    const f = chip.dataset.filter;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    rows.forEach(row => {
-      row.hidden = filter !== 'all' && row.dataset.cat !== filter;
-    });
+    cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
   }));
 
   // Copiar comandos
@@ -680,55 +726,36 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       const text = btn.dataset.copy || btn.textContent.trim();
       try { await navigator.clipboard.writeText(text); } catch {}
       const prev = btn.textContent;
-      btn.textContent = 'Copiado';
+      btn.textContent = 'Copiado ✓';
       btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1100);
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1050);
     });
   });
 
-  // Acordeón FAQ
+  // FAQ
   document.querySelectorAll('.faq-trigger').forEach(btn => {
     btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
     });
   });
 
-  // Scroll progress + fase lunar + enlace activo
-  const cut = document.getElementById('moon-cut');
-  const label = document.getElementById('moon-label');
+  // Scroll progress + nav activa
   const navLinks = [...document.querySelectorAll('.nav-desktop a')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
   let raf = 0;
-  const update = () => {
+  const onScroll = () => {
     raf = 0;
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const p = Math.min(1, Math.max(0, scrollY / max));
     document.documentElement.style.setProperty('--p', p.toFixed(4));
-
-    if (cut && !reduced) {
-      // De creciente marcado (cx=255) a llena (cx=360)
-      cut.setAttribute('cx', (255 + p * 105).toFixed(1));
-    }
-    if (label) {
-      const pct = Math.round(p * 100);
-      const phase = pct < 35 ? 'creciente' : pct < 75 ? 'gibosa' : 'llena';
-      label.textContent = `Fase: ${phase} · ${pct}%`;
-    }
-
     const marker = scrollY + innerHeight * 0.35;
-    let activeId = '';
-    for (const sec of sections) {
-      if (sec.offsetTop <= marker) activeId = sec.id;
-    }
-    navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${activeId}`)));
+    let active = '';
+    for (const s of sections) if (s.offsetTop <= marker) active = s.id;
+    navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${active}`)));
   };
-
-  addEventListener('scroll', () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  }, { passive: true });
-  update();
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  onScroll();
 })();
 </script>
 </body>
