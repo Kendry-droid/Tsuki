@@ -9,266 +9,317 @@
 <meta name="theme-color" content="#070b1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Paleta: 3 azules + acento estelar */
-  --abyss:#070b1a; --deep:#0d1533;      /* azul oscuro */
-  --mid:#1f3b82;   --glow:#4f7cff;      /* azul medio */
-  --ice:#dce8ff;   --snow:#f5f8ff;      /* azul hielo */
-  --ember:#c57b66;                      /* destello puntual: solo fugaces y micro-acentos */
+  --abyss:#070b1a;
+  --deep:#0d1533;
+  --mid:#1f3b82;
+  --glow:#4f7cff;
+  --ice:#dce8ff;
+  --snow:#f5f8ff;
+  --muted:#9fb0de;
+  --line:rgba(159,176,222,.22);
+  --ember:#c57b66;
+  --ink:#060a18;
+
   --spring:cubic-bezier(.16,1,.3,1);
   --bounce:cubic-bezier(.34,1.56,.64,1);
-  --display:'Fredoka','Space Grotesk',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --px:0; --py:0; /* puntero suavizado (-1..1), lo escribe el JS */
+  --display:'Fredoka',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
 }
-*{box-sizing:border-box;margin:0}
+
+*,*::before,*::after{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{
-  background:radial-gradient(120% 90% at 70% 10%,var(--deep) 0%,var(--abyss) 60%);
-  color:var(--ice);font-family:var(--display);overflow-x:hidden;
+  background:var(--abyss);
+  color:var(--snow);
+  font:400 1rem/1.6 var(--body);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  padding:1.5rem;
   -webkit-font-smoothing:antialiased;
 }
 
-/* ── CAPA 1: cielo con parallax (cada capa se desplaza distinto según --px/--py) ── */
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.layer{position:absolute;inset:-6%;will-change:transform}
-.l-far{transform:translate3d(calc(var(--px)*-6px),calc(var(--py)*-6px),0)}
-.l-mist{transform:translate3d(calc(var(--px)*-16px),calc(var(--py)*-12px),0)}
-.l-near{transform:translate3d(calc(var(--px)*-30px),calc(var(--py)*-24px),0)}
-.l-fall{inset:0}
-.mist{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
-.mist.a{width:60vmax;height:40vmax;left:-10%;top:30%;background:radial-gradient(closest-side,var(--mid),transparent)}
-.mist.b{width:50vmax;height:36vmax;right:-8%;top:-6%;background:radial-gradient(closest-side,rgba(79,124,255,.55),transparent);animation-duration:28s;animation-direction:alternate-reverse}
-@keyframes drift{to{transform:translate3d(6vmax,-3vmax,0) scale(1.12)}}
-.star{position:absolute;border-radius:50%;background:var(--snow);animation:twinkle var(--t,4s) ease-in-out var(--d,0s) infinite}
-@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:var(--o,.9)}}
-.spark{position:absolute;width:var(--s,14px);height:var(--s,14px);background:var(--ice);
-  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
-  animation:twinkle var(--t,5s) ease-in-out var(--d,0s) infinite;filter:drop-shadow(0 0 6px var(--glow))}
-.meteor{position:absolute;width:150px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,rgba(197,123,102,.85));
-  transform:rotate(28deg);animation:fly 1.3s cubic-bezier(.3,.6,.4,1) forwards;opacity:0}
-.meteor::after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;
-  background:var(--snow);box-shadow:0 0 10px 3px var(--ember)}
-@keyframes fly{0%{opacity:0;transform:rotate(28deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(28deg) translateX(560px)}}
-
-/* ── Layout ── */
-main{position:relative;z-index:2;min-height:100svh;display:grid;align-items:center;gap:clamp(24px,5vw,72px);
-  padding:max(28px,env(safe-area-inset-top)) clamp(20px,6vw,96px) max(28px,env(safe-area-inset-bottom));
-  grid-template-columns:1.05fr .95fr;max-width:1280px;margin:auto}
-.copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-[data-in]{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--spring) var(--d,0s),transform 1.1s var(--spring) var(--d,0s)}
-.in [data-in]{opacity:1;transform:none}
-
-.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:99px;
-  background:rgba(31,59,130,.35);border:1px solid rgba(220,232,255,.22);backdrop-filter:blur(8px);
-  font-weight:600;font-size:15px;color:var(--snow)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
-.status{font:400 12.5px/1.4 var(--mono);color:var(--glow);letter-spacing:.02em}
-
-h1{font-size:clamp(76px,15vw,176px);line-height:.9;font-weight:700;letter-spacing:-.02em;display:flex;
-  filter:drop-shadow(0 0 28px rgba(79,124,255,.55))}
-h1 span{display:inline-block;background:linear-gradient(180deg,var(--snow) 10%,var(--ice) 50%,var(--glow) 115%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
-.sub{font-size:clamp(17px,2vw,21px);line-height:1.5;max-width:30em;color:var(--ice);opacity:.88;font-weight:500}
-.sub b{color:var(--snow);font-weight:600}
-
-.ctas{display:flex;flex-wrap:wrap;gap:14px}
-.btn{font:600 17px var(--display);padding:15px 26px;border-radius:16px;text-decoration:none;cursor:pointer;
-  display:inline-flex;align-items:center;gap:10px;
-  transition:transform .6s var(--bounce),box-shadow .4s var(--spring),background .3s} /* rebote limpio al soltar */
-.btn:active{transform:scale(.93) translateY(2px);transition-duration:.08s} /* compresión al pulsar */
-.btn:focus-visible{outline:2px solid var(--snow);outline-offset:4px}
-.btn.p{color:var(--abyss);background:linear-gradient(180deg,var(--snow),var(--ice));box-shadow:0 8px 30px rgba(79,124,255,.45),inset 0 -3px 0 rgba(79,124,255,.35)}
-.btn.s{color:var(--snow);background:rgba(31,59,130,.28);border:1px solid rgba(220,232,255,.35);backdrop-filter:blur(8px)}
-@media(hover:hover){.btn:hover{transform:translateY(-3px)}.btn.p:hover{box-shadow:0 14px 40px rgba(79,124,255,.65),inset 0 -3px 0 rgba(79,124,255,.35)}.btn.s:hover{background:rgba(79,124,255,.28)}}
-.foot{font:400 12px var(--mono);color:var(--glow);opacity:.8;margin-top:6px}
-
-/* ── CAPA 2: tarjeta central (stage = entrada con spring, card = tilt 3D) ── */
-.stage{justify-self:center;width:min(100%,430px);perspective:1100px;will-change:transform}
-.stage::before{content:"";position:absolute;inset:-12%;border-radius:50%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(79,124,255,.5),transparent 70%);animation:aura 6s ease-in-out infinite}
-.stage{position:relative}
-@keyframes aura{50%{transform:scale(1.1);opacity:.7}}
-.card{position:relative;aspect-ratio:5/6;border-radius:30px;overflow:hidden;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  border:1px solid rgba(220,232,255,.22);box-shadow:0 30px 80px rgba(7,11,26,.8),inset 0 0 60px rgba(79,124,255,.18)}
-.card svg,.card img{position:absolute;inset:0;width:100%;height:100%}
-.card img{object-fit:cover;opacity:0;transition:opacity .8s var(--spring)}
-.card img.ok{opacity:1}
-.card::after{content:"";position:absolute;inset:-20% 0;width:45%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(245,248,255,.28),transparent);transform:translateX(-140%) skewX(-18deg)}
-.card:hover::after{animation:sweep 1.2s var(--spring)} /* destello diagonal al hover */
-@keyframes sweep{to{transform:translateX(330%) skewX(-18deg)}}
-
-/* Micro-animaciones internas del SVG */
-svg *{transform-box:fill-box}
-#halo{transform-origin:center;animation:halo 7s ease-in-out infinite}
-@keyframes halo{50%{transform:scale(1.045)}}
-#hairBack{transform-origin:50% 20%;animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.014,1.02) translateY(2px)}}
-#lockL{transform-origin:90% 0;animation:sway 6s ease-in-out infinite}
-#lockR{transform-origin:10% 0;animation:sway 6s ease-in-out -3s infinite reverse}
-@keyframes sway{50%{transform:rotate(2.2deg)}}
-#eyes{transform-origin:center;animation:blink 6s infinite}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.tw{transform-origin:center;animation:tw 3.6s ease-in-out var(--d,0s) infinite}
-@keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.35}}
-
-@media(max-width:899px){
-  main{grid-template-columns:1fr;padding-top:36px;gap:34px;text-align:left}
-  .stage{order:-1;width:min(78%,320px)}
+/* Cielo multicapa con parallax */
+.sky{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(58rem 36rem at 50% 24%,rgba(79,124,255,.24),transparent 68%),
+    radial-gradient(40rem 28rem at 16% 85%,rgba(31,59,130,.45),transparent 72%),
+    linear-gradient(180deg,var(--abyss) 0%,var(--deep) 60%,var(--abyss) 100%);
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  [data-in]{opacity:1!important;transform:none!important}
-  .star,.spark{opacity:.7}
+.stars{
+  position:fixed;inset:-48px;z-index:-2;pointer-events:none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 20%,rgba(245,248,255,.85),transparent),
+    radial-gradient(1px 1px at 26% 74%,rgba(220,232,255,.7),transparent),
+    radial-gradient(2px 2px at 45% 28%,rgba(245,248,255,.9),transparent),
+    radial-gradient(1px 1px at 66% 64%,rgba(220,232,255,.7),transparent),
+    radial-gradient(1.6px 1.6px at 84% 22%,rgba(245,248,255,.85),transparent),
+    radial-gradient(1.2px 1.2px at 90% 78%,rgba(220,232,255,.7),transparent),
+    radial-gradient(1.4px 1.4px at 36% 12%,rgba(245,248,255,.75),transparent),
+    radial-gradient(1.2px 1.2px at 74% 46%,rgba(220,232,255,.65),transparent);
+  transform:translate3d(var(--px,0px),var(--py,0px),0);
+  transition:transform .5s var(--spring);
+}
+
+/* Fugaces cobrizas */
+.meteor{
+  position:fixed;top:-24px;left:var(--left,75%);width:130px;height:2px;
+  border-radius:999px;pointer-events:none;z-index:-1;opacity:0;
+  background:linear-gradient(90deg,var(--ember),var(--ice),transparent);
+  transform:rotate(-35deg);
+  animation:shoot var(--dur,6s) linear var(--delay,0s) infinite;
+}
+@keyframes shoot{
+  0%{opacity:0;transform:translate3d(120px,-80px,0) rotate(-35deg)}
+  6%{opacity:1}
+  18%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-35deg)}
+  100%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-35deg)}
+}
+
+/* Tarjeta central con tilt suave */
+.card{
+  position:relative;
+  width:min(100%,540px);
+  text-align:center;
+  padding:clamp(2.2rem,5vw,3.1rem) clamp(1.35rem,4vw,2.5rem);
+  border-radius:28px;
+  background:linear-gradient(165deg,rgba(19,31,74,.84),rgba(13,21,51,.78));
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  box-shadow:0 26px 75px rgba(3,6,20,.62),inset 0 1px 0 rgba(245,248,255,.12);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .45s var(--spring),border-color .3s;
+  animation:cardIn .85s var(--spring) both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:perspective(900px) translateY(24px) scale(.97)}
+  to{opacity:1;transform:perspective(900px) translateY(0) scale(1)}
+}
+
+/* Marco circular/HUD para la foto real del repo */
+.tsuki-avatar-box{
+  position:relative;
+  width:clamp(132px,24vw,176px);
+  aspect-ratio:1/1;
+  margin:0 auto 1.35rem;
+  border-radius:50%;
+  padding:4px;
+  background:conic-gradient(from 180deg,var(--glow),var(--ice),var(--ember),var(--glow));
+  box-shadow:0 0 38px rgba(79,124,255,.32);
+}
+.tsuki-avatar-box::after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border-radius:50%;
+  border:1px dashed rgba(220,232,255,.35);
+  animation:spinSlow 18s linear infinite;
+  pointer-events:none;
+}
+.tsuki-avatar-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  background:var(--deep);
+}
+.tsuki-avatar-fallback{
+  display:none;
+  place-items:center;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:var(--deep);
+  color:var(--snow);
+  font-family:var(--display);
+  font-size:2.4rem;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+/* Badge / botón "Próximamente" con barrido luminoso y pulso */
+.coming-pill{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.48rem 1.15rem;
+  border-radius:999px;
+  border:1px solid rgba(220,232,255,.45);
+  background:linear-gradient(135deg,rgba(79,124,255,.3),rgba(13,21,51,.9));
+  color:var(--snow);
+  font-family:var(--mono);
+  font-size:.76rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 0 24px rgba(79,124,255,.24),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .45s var(--bounce),border-color .25s,box-shadow .25s;
+}
+.coming-pill:hover{
+  transform:translateY(-2px);
+  border-color:var(--snow);
+  box-shadow:0 0 32px rgba(79,124,255,.42),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.coming-pill:active{transform:scale(.95)}
+.coming-pill::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  transform:translateX(-130%) skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:sheen 3.8s var(--spring) infinite;
+}
+.coming-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--ice);
+  box-shadow:0 0 10px var(--glow),0 0 18px var(--ice);
+  animation:beacon 2s ease-in-out infinite;
+}
+@keyframes sheen{
+  0%,62%{transform:translateX(-130%) skewX(-22deg)}
+  100%{transform:translateX(230%) skewX(-22deg)}
+}
+@keyframes beacon{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.35);opacity:.55}
+}
+
+h1{
+  margin-top:.95rem;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.4rem,6vw,3.4rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--snow) 10%,var(--ice) 55%,var(--glow) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{
+  margin:.95rem auto 1.8rem;
+  max-width:30rem;
+  color:var(--muted);
+  font-size:1.02rem;
+}
+
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.82rem 1.42rem;border-radius:999px;
+  font-weight:600;font-size:.92rem;text-decoration:none;
+  border:1px solid var(--line);background:rgba(7,11,26,.78);color:var(--snow);
+  transition:transform .42s var(--bounce),border-color .22s,filter .22s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--glow)}
+.btn:active{transform:scale(.96)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--glow),var(--ice));
+  color:var(--ink);border-color:transparent;
+}
+.btn.primary:hover{filter:brightness(1.06)}
+
+.status-note{
+  margin-top:1rem;
+  min-height:1.2rem;
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--ice);
+}
+
+.foot{
+  margin-top:1.75rem;
+  padding-top:1.05rem;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.74rem;color:var(--muted);
+}
+
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .meteor,.tsuki-avatar-box::after,.coming-pill::before,.coming-dot,.card{animation:none}
+  .stars,.card{transform:none}
 }
 </style>
 </head>
 <body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="meteor" style="--left:78%;--dur:5.6s;--delay:0s" aria-hidden="true"></div>
+  <div class="meteor" style="--left:54%;--dur:7.1s;--delay:2.5s" aria-hidden="true"></div>
+  <div class="meteor" style="--left:92%;--dur:6.3s;--delay:4.2s" aria-hidden="true"></div>
 
-<div class="sky" aria-hidden="true">
-  <div class="layer l-far" id="far"></div>
-  <div class="layer l-mist"><div class="mist a"></div><div class="mist b"></div></div>
-  <div class="layer l-near" id="near"></div>
-  <div class="layer l-fall" id="fall"></div>
-</div>
-
-<main id="root">
-  <section class="copy">
-    <div class="badge" data-in style="--d:.1s"><i></i>Próximamente</div>
-    <p class="status" data-in style="--d:.2s">estado: afinando constelaciones</p>
-    <h1 id="title" aria-label="Tsuki"><span>T</span><span>s</span><span>u</span><span>k</span><span>i</span></h1>
-    <p class="sub" data-in style="--d:.55s">La luna ya está en el cielo. Muy pronto Tsuki llega a <b>Tsuki Bot Social &amp; Chill</b> para acompañar tus noches de charla y calma.</p>
-    <div class="ctas" data-in style="--d:.7s">
-      <!-- Reemplaza los enlaces por tu invitación real -->
-      <a class="btn p" href="https://discord.gg/REEMPLAZA" target="_blank" rel="noopener">Unirme a la comunidad</a>
-      <a class="btn s" href="https://discord.com/oauth2/authorize?client_id=TU_CLIENT_ID&scope=bot+applications.commands" target="_blank" rel="noopener">Invitar bot</a>
+  <main class="card" id="card">
+    <div class="tsuki-avatar-box">
+      <img
+        class="tsuki-avatar-img"
+        src="./tsuki%20img.png"
+        alt="Tsuki avatar"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
+      >
+      <div class="tsuki-avatar-fallback" aria-hidden="true">月</div>
     </div>
-    <p class="foot" data-in style="--d:.85s">tsuki.lat / Tsuki Bot Social &amp; Chill</p>
-  </section>
 
-  <div class="stage" id="stage">
-    <div class="card" id="card">
-      <!-- Arte SVG multicapa (fallback). Capas: halo, cabello, cuerpo, rostro, mechones, flequillo, estrellas, HUD -->
-      <svg viewBox="0 0 400 480" role="img" aria-label="Ilustración de Tsuki bajo una luna llena">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1533"/><stop offset="1" stop-color="#070b1a"/></linearGradient>
-          <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5f8ff"/><stop offset=".6" stop-color="#dce8ff"/><stop offset="1" stop-color="#4f7cff" stop-opacity=".1"/></radialGradient>
-          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f8ff"/><stop offset=".45" stop-color="#9fb8f0"/><stop offset="1" stop-color="#1f3b82"/></linearGradient>
-          <linearGradient id="hair2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce8ff"/><stop offset="1" stop-color="#4f7cff"/></linearGradient>
-          <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f8ff"/><stop offset="1" stop-color="#b9cdf5"/></linearGradient>
-          <radialGradient id="vig" cx=".5" cy=".4" r=".75"><stop offset=".55" stop-color="#070b1a" stop-opacity="0"/><stop offset="1" stop-color="#070b1a" stop-opacity=".85"/></radialGradient>
-          <path id="st" d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/>
-        </defs>
-        <rect width="400" height="480" fill="url(#bg)"/>
-        <g id="halo">
-          <circle cx="200" cy="190" r="120" fill="url(#moon)"/>
-          <circle cx="200" cy="190" r="138" fill="none" stroke="#dce8ff" stroke-opacity=".4" stroke-dasharray="2 9"/>
-          <circle cx="200" cy="190" r="158" fill="none" stroke="#4f7cff" stroke-opacity=".45"/>
-        </g>
-        <path id="hairBack" d="M200 70C120 70 92 150 98 240C102 310 80 360 70 430L330 430C320 360 298 310 302 240C308 150 280 70 200 70Z" fill="url(#hair)"/>
-        <path d="M108 480C110 410 150 372 200 366C250 372 290 410 292 480Z" fill="#0d1533" stroke="#4f7cff" stroke-opacity=".6"/>
-        <path d="M176 372Q200 400 224 372" fill="none" stroke="#dce8ff" stroke-opacity=".7" stroke-width="2"/>
-        <path d="M184 330V374Q200 390 216 374V330Z" fill="#9fb8f0"/>
-        <path d="M148 205C148 150 170 128 200 128C230 128 252 150 252 205C252 262 228 300 200 306C172 300 148 262 148 205Z" fill="url(#face)"/>
-        <g id="eyes">
-          <ellipse cx="178" cy="232" rx="9" ry="12" fill="#1f3b82"/><ellipse cx="178" cy="234" rx="6" ry="9" fill="#4f7cff"/><circle cx="175" cy="228" r="3" fill="#f5f8ff"/>
-          <ellipse cx="222" cy="232" rx="9" ry="12" fill="#1f3b82"/><ellipse cx="222" cy="234" rx="6" ry="9" fill="#4f7cff"/><circle cx="219" cy="228" r="3" fill="#f5f8ff"/>
-          <path d="M165 224Q178 214 191 225M209 225Q222 214 235 224" fill="none" stroke="#070b1a" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <path d="M193 273Q200 278 207 273" fill="none" stroke="#1f3b82" stroke-width="2.4" stroke-linecap="round"/>
-        <path id="lockL" d="M150 186C136 250 142 320 114 384C152 362 162 300 160 228Z" fill="url(#hair2)"/>
-        <path id="lockR" d="M250 186C264 250 258 320 286 384C248 362 238 300 240 228Z" fill="url(#hair2)"/>
-        <path d="M140 214C134 140 166 106 204 106C242 106 266 140 260 214C252 172 238 154 216 148C208 170 188 182 160 186C150 192 144 202 140 214Z" fill="url(#hair)"/>
-        <path d="M238 128a15 15 0 1 0 11 26a12 12 0 1 1-11-26Z" fill="#f5f8ff"/>
-        <g fill="#f5f8ff">
-          <use href="#st" class="tw" x="64" y="92" transform="scale(1)"/>
-          <use href="#st" class="tw" style="--d:.8s" x="340" y="130"/>
-          <use href="#st" class="tw" style="--d:1.6s" x="320" y="300"/>
-          <use href="#st" class="tw" style="--d:2.2s" x="78" y="280"/>
-        </g>
-        <use href="#st" class="tw" fill="#c57b66" style="--d:1.2s" x="352" y="64" transform="scale(.6)"/>
-        <rect width="400" height="480" fill="url(#vig)"/>
-        <!-- HUD sutil -->
-        <g fill="none" stroke="#dce8ff" stroke-opacity=".5" stroke-width="1.5">
-          <path d="M20 54V22H52M380 54V22H348M20 426V458H52M380 426V458H348"/>
-        </g>
-        <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4f7cff">
-          <text x="30" y="40">tsk-01</text><text x="370" y="40" text-anchor="end">luna llena</text>
-          <text x="30" y="450">tsuki.lat</text><text x="370" y="450" text-anchor="end">en camino</text>
-        </g>
-      </svg>
-      <!-- Slot del avatar real: coloca assets/tsuki.png; si no existe se elimina y queda el SVG -->
-      <img src="assets/tsuki.png" alt="Tsuki" onload="this.classList.add('ok')" onerror="this.remove()">
+    <button type="button" class="coming-pill" id="coming-btn" aria-live="polite">
+      <span class="coming-dot" aria-hidden="true"></span>
+      <span>Próximamente</span>
+    </button>
+
+    <h1>Tsuki</h1>
+    <p class="sub">
+      La nueva web y el panel de <strong>Tsuki</strong> en <strong>tsuki.lat</strong> están en camino.
+      Mientras tanto, te esperamos en <strong>Tsuki Bot Social &amp; Chill</strong>.
+    </p>
+
+    <div class="actions">
+      <!-- Reemplaza # por tus enlaces reales -->
+      <a class="btn primary" href="#" target="_blank" rel="noopener">Comunidad Discord</a>
+      <a class="btn" href="#" target="_blank" rel="noopener">Invitar bot</a>
     </div>
-  </div>
-</main>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const root = document.documentElement;
+    <p class="status-note" id="status-note" role="status"></p>
 
-  /* Estrellas lejanas, cercanas y destellos de 4 puntas (capas con parallax distinto) */
-  const far = $('far'), near = $('near');
-  const mk = (cls, parent, css) => { const e = document.createElement('i'); e.className = cls; e.style.cssText = css; parent.appendChild(e); };
-  for (let i = 0; i < 90; i++) { const s = rnd(1, 2); mk('star', far, `left:${rnd(0,100)}%;top:${rnd(0,100)}%;width:${s}px;height:${s}px;--t:${rnd(3,7)}s;--d:${rnd(0,5)}s;--o:${rnd(.4,.9)}`); }
-  for (let i = 0; i < 28; i++) { const s = rnd(2, 3.5); mk('star', near, `left:${rnd(0,100)}%;top:${rnd(0,100)}%;width:${s}px;height:${s}px;--t:${rnd(2.5,5)}s;--d:${rnd(0,4)}s;box-shadow:0 0 8px #4f7cff`); }
-  for (let i = 0; i < 9; i++) mk('spark', near, `left:${rnd(4,96)}%;top:${rnd(4,96)}%;--s:${rnd(10,20)}px;--t:${rnd(4,8)}s;--d:${rnd(0,6)}s`);
+    <div class="foot">
+      <span>tsuki.lat</span>
+      <span>© 2026 Tsuki</span>
+    </div>
+  </main>
 
-  /* Estrellas fugaces cobrizas con estela */
-  const fall = $('fall');
-  function shoot() {
-    const m = document.createElement('div'); m.className = 'meteor';
-    m.style.left = rnd(0, 60) + '%'; m.style.top = rnd(2, 40) + '%';
-    fall.appendChild(m); m.addEventListener('animationend', () => m.remove());
-    setTimeout(shoot, rnd(3500, 8000));
-  }
+  <script>
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stars = document.getElementById('stars');
+    const card = document.getElementById('card');
+    const comingBtn = document.getElementById('coming-btn');
+    const statusNote = document.getElementById('status-note');
 
-  /* Entrada orquestada: spring amortiguado resuelto con rAF */
-  function spring(cb, delay = 0, k = 150, c = 13) {
-    setTimeout(() => {
-      let x = 0, v = 0, last = performance.now();
-      (function step(t) {
-        const dt = Math.min((t - last) / 1000, .032); last = t;
-        v += (-k * (x - 1) - c * v) * dt; x += v * dt; cb(x);
-        if (Math.abs(x - 1) > .0005 || Math.abs(v) > .0005) requestAnimationFrame(step); else cb(1);
-      })(last);
-    }, delay);
-  }
-  const clamp = x => Math.max(0, Math.min(1, x));
-  const stage = $('stage'), letters = [...document.querySelectorAll('#title span')];
+    if (!reduced) {
+      addEventListener('pointermove', e => {
+        const nx = e.clientX / innerWidth - 0.5;
+        const ny = e.clientY / innerHeight - 0.5;
+        stars.style.setProperty('--px', `${(-nx * 22).toFixed(1)}px`);
+        stars.style.setProperty('--py', `${(-ny * 22).toFixed(1)}px`);
+        card.style.setProperty('--rx', `${(-ny * 4).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${(nx * 5).toFixed(2)}deg`);
+      }, { passive: true });
 
-  if (reduce) { root.classList.add('in'); document.body.classList.add('in'); return; }
+      addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    }
 
-  requestAnimationFrame(() => {
-    document.body.classList.add('in');                       // dispara los fades escalonados (CSS)
-    spring(x => { stage.style.opacity = clamp(x * 1.4); stage.style.transform = `translateY(${(1 - x) * 70}px) scale(${.88 + .12 * x})`; }, 120, 110, 12);
-    letters.forEach((l, i) => spring(x => { l.style.opacity = clamp(x * 1.6); l.style.transform = `translateY(${(1 - x) * 80}px) rotate(${(1 - x) * -14}deg) scale(${.5 + .5 * x})`; }, 280 + i * 90, 170, 11));
-  });
-  stage.style.opacity = 0; letters.forEach(l => l.style.opacity = 0);
-  setTimeout(shoot, 2200);
-
-  /* Bucle único: puntero suavizado -> parallax del cielo + tilt 3D de la tarjeta */
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  addEventListener('pointerleave', () => { tx = ty = 0; });
-  const card = $('card');
-  (function loop() {
-    cx += (tx - cx) * .07; cy += (ty - cy) * .07;
-    root.style.setProperty('--px', cx.toFixed(4)); root.style.setProperty('--py', cy.toFixed(4));
-    card.style.setProperty('--ry', (cx * 5).toFixed(2) + 'deg');   // tilt muy sutil (máx. 5°)
-    card.style.setProperty('--rx', (-cy * 4).toFixed(2) + 'deg');
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
+    comingBtn.addEventListener('click', () => {
+      statusNote.textContent = 'En desarrollo · novedades en tsuki.lat';
+    });
+  </script>
 </body>
 </html>
